@@ -5,7 +5,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at top,#1b2a5c,#070b1f 70%);min-height:100vh;color:#eaf2ff;font-family:"PingFang TC","Noto Sans TC",system-ui,sans-serif;font-size:17px;line-height:1.5}
-main{max-width:860px;margin:0 auto;padding:10px}
+main{max-width:1280px;margin:0 auto;padding:10px}
 a{color:#9fd3ff}
 h1{font-size:1.4rem;margin:4px 0;text-align:center}
 .top{position:sticky;top:0;z-index:3;background:rgba(10,16,44,.95);border:2px solid #38508f;border-radius:16px;padding:8px 14px}
@@ -13,7 +13,7 @@ h1{font-size:1.4rem;margin:4px 0;text-align:center}
 .ammo i{display:inline-block;width:14px;height:28px;margin-right:4px;border-radius:7px 7px 2px 2px;background:linear-gradient(#ffe08a,#fb8500);vertical-align:middle}
 .ammo i.off{background:#26335f}
 #where{margin-top:4px;color:#ffd166;font-weight:700}
-.arena{position:relative;height:min(44vh,440px);min-height:280px;scroll-margin-top:96px;touch-action:none;margin-top:8px;border:2px solid #38508f;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 120%,#2b417f,#0a1030 65%)}
+.arena{position:relative;height:calc(100vh - 300px);min-height:340px;scroll-margin-top:96px;touch-action:none;margin-top:8px;border:2px solid #38508f;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 120%,#2b417f,#0a1030 65%)}
 .arena .st{position:absolute;width:2px;height:2px;background:#fff;border-radius:2px}
 .ufo{position:absolute;left:0;top:0;width:104px;padding:4px;border:0;background:none;cursor:pointer;color:#ffb3a7;font:inherit;font-size:.85rem;line-height:1.1;touch-action:manipulation}
 .ufo svg{width:100%;display:block;filter:drop-shadow(0 0 8px #8e7cff)}
@@ -28,14 +28,14 @@ h1{font-size:1.4rem;margin:4px 0;text-align:center}
 .ufo.aim{outline:2px solid #2ee6a8;border-radius:14px}
 .ufo.lock{outline:3px dashed #ffd166;border-radius:14px}
 .ufo svg{pointer-events:none}
-#quiz:not(:empty){margin-top:6px;background:#14204a;border:3px solid #6f8fe0;border-radius:16px;padding:8px 12px;text-align:center}
+#quiz:not(:empty){position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(3,6,20,.75)}
+.qbox{width:100%;max-width:560px;max-height:94vh;overflow:auto;background:#14204a;border:3px solid #6f8fe0;border-radius:20px;padding:12px 16px;text-align:center}
 #quiz p{margin:4px 0}
 .qhead{display:flex;justify-content:space-between;align-items:center;color:#ffd166}
 .qbody{counter-reset:k}
 .qbody button.btn{counter-increment:k}
 .qbody button.btn::before{content:counter(k) " ";color:#ffd166;font-size:.75em}
 #quiz svg.pad{width:100%;max-width:250px;display:block;margin:4px auto;background:#0a1233;border-radius:12px}
-body.asking .guns,body.asking .acts{display:none}
 .laser{position:absolute;z-index:4;height:5px;background:#2ee6a8;box-shadow:0 0 10px #2ee6a8;transform-origin:0 50%;border-radius:3px}
 .fx{position:absolute;font-size:3.4rem;transform:translate(-50%,-50%);animation:boom .8s forwards}
 @keyframes boom{from{scale:.3}to{scale:1.6;opacity:0}}
@@ -54,6 +54,8 @@ body.asking .guns,body.asking .acts{display:none}
 .btn:hover{filter:brightness(1.3)}
 .btn.go{background:#fb8500;border-color:#ffd166;font-weight:700}
 .btn.ok{background:#2a9d8f}.btn.no{background:#c8553d}
+#fireBtn{font-size:1.3rem;padding:8px 48px;background:#d62828}
+#fireBtn:disabled{opacity:.45;cursor:default}
 #log{min-height:1.5em;font-weight:700;font-size:.95rem}
 .modal{position:fixed;inset:0;background:rgba(3,6,20,.8);display:none;align-items:center;justify-content:center;z-index:9;padding:12px}
 .box{background:#14204a;border:3px solid #6f8fe0;border-radius:20px;padding:16px;width:100%;max-width:520px;max-height:94vh;overflow:auto;text-align:center}
@@ -64,7 +66,6 @@ input[type=range]{width:80%}
 .cmp{display:grid;grid-template-columns:repeat(3,70px);gap:4px;justify-content:center}
 .cmp .btn{margin:0;border-radius:12px;padding:10px 0}
 </style></head><body><main>
-<h1>🚀 星空大戰</h1>
 <div style="text-align:center;font-size:.9rem"><a href="index.html">← 回複習網頁</a></div>
 <div class="top">
   <div class="row">
@@ -79,7 +80,7 @@ input[type=range]{width:80%}
 <div class="arena" id="arena"><div class="cannon" id="cannon">🚀</div></div>
 <div id="quiz"></div>
 <div class="guns" id="guns"></div>
-<div class="acts" style="text-align:center"><button class="btn go" id="reloadBtn">🔋 裝子彈（F）</button><button class="btn" id="helpBtn">❓ 怎麼玩</button><button class="btn" id="muteBtn">🔊 音效開</button></div>
+<div class="acts" style="text-align:center;margin-top:4px"><button class="btn go" id="fireBtn">🔥 發射（空白鍵）</button><button class="btn go" id="reloadBtn">🔋 裝子彈（F）</button><button class="btn" id="helpBtn">❓ 怎麼玩</button><button class="btn" id="muteBtn">🔊 音效開</button></div>
 <div class="modal" id="modal"><div class="box" id="box"></div></div>
 </main>
 <script>
@@ -294,6 +295,9 @@ function loop(t){
   const dx=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),dy=(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0);
   if((dx||dy)&&!S.freeze){const d=Math.hypot(dx,dy);me.x+=dx/d*SPEED*dt;me.y+=dy/d*SPEED*dt;drawShip();}   // 開砲／挨打的瞬間不動，特效才對得準
   if(!S.busy){S.foes.forEach(f=>moveFoe(f,dt));lockOn();}   // 出招中敵人停住
+  const g=GUNS[S.gun],tg=S.target,fb=$('fireBtn');
+  const label=tg&&g.lv<tg.lv?'🛡️ 打不動，換槍（Q W E R）':S.ammo[S.gun]<g.need?'🪫 子彈不夠，按此裝填':'🔥 發射（空白鍵）';
+  if(fb.textContent!==label)fb.textContent=label;fb.disabled=S.busy;
   $('where').textContent='🎯 現在可以射：'+(S.foes.filter(f=>canHit(f)).map(f=>`${where(f)}的${FOES[f.lv].n}`).join('、')||'換槍，或裝子彈！');
 }
 /* 自動鎖定：目前的槍打得動的飛碟中最近的一艘；按 Tab 可以換目標 */
@@ -311,16 +315,16 @@ function nextTarget(){
   S.target=list[(list.indexOf(S.target)+1)%list.length];S.picked=true;lockOn();tone('sine',900,900,.05,.1);
 }
 const canHit=f=>GUNS[S.gun].lv>=f.lv&&S.ammo[S.gun]>=GUNS[S.gun].need;
-/* ---------- 題目面板（在戰場下方，不蓋住戰場） ---------- */
+/* ---------- 裝子彈彈窗 ---------- */
 function openQuiz(title,cancel){
   quiz.innerHTML=`<div class="qhead"><b>${title}</b>${cancel?'<button class="btn" id="qx">✕ 取消（Esc）</button>':''}</div>`;
-  if(cancel)$('qx').onclick=closeQuiz;
-  const body=document.createElement('div');body.className='qbody';quiz.appendChild(body);
-  document.body.classList.add('asking');
+  if(cancel)$('qx').onclick=()=>{if(!S.busy)closeQuiz();};
+  const body=document.createElement('div');body.className='qbody';
+  const wrap=document.createElement('div');wrap.className='qbox';wrap.append(...quiz.childNodes,body);quiz.appendChild(wrap);
   return body;
 }
 function closeQuiz(){
-  S.loading=false;quiz.innerHTML='';document.body.classList.remove('asking');
+  S.loading=false;quiz.innerHTML='';
 }
 function note(body,ok,why){
   const d=document.createElement('div');d.className='why';d.textContent=(ok?'✅ 答對了！':'❌ 答錯了。')+why;body.appendChild(d);
@@ -331,24 +335,17 @@ function goOn(body,label,fn){
 }
 function question(body,done){
   if(!gq.length)gq=shuffle(GAMES);gq.pop()(body,done);
-  arena.scrollIntoView({block:'start',behavior:'smooth'});   // 題目放好後再捲，才看得到整題
 }
 function attack(f){
-  if(!S.playing||S.over||S.busy||S.loading)return;
+  if(!f||!S.playing||S.over||S.busy)return;
   const g=GUNS[S.gun];
   if(g.lv<f.lv){log(`🛡️ ${g.n} 打不動${FOES[f.lv].n}！按 Q W E R 換槍。`,'#ff8a7a');tone('square',150,100,.15,.15);return;}
   if(S.ammo[S.gun]<g.need){
     tone('square',150,100,.15,.15);
-    log(`🪫 ${g.n} 要有 ${g.need} 發才能打！答題裝子彈。`,'#ff8a7a');reload();return;
+    log(`🪫 ${g.n} 要有 ${g.need} 發才能打！答題裝子彈。`,'#ff8a7a');if(!S.loading)reload();return;
   }
-  S.busy=true;log('');
-  const body=openQuiz(`🎯 鎖定${FOES[f.lv].n}！答對就開砲`,false);
-  question(body,(ok,why)=>{
-    if(!body.isConnected||S.over)return;
-    note(body,ok,why);
-    if(ok){tone('sine',600,1400,.3,.2);setTimeout(()=>{closeQuiz();fire(f);},700);}
-    else goOn(body,'👾 換敵人攻擊',()=>{closeQuiz();enemyTurn(f);});
-  });
+  if(S.loading)closeQuiz();   // 裝完子彈可以直接開砲
+  S.busy=true;log('');fire(f);
 }
 /* ---------- 特效 ---------- */
 function fx(x,y,t){const e=document.createElement('div');e.className='fx';e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';arena.appendChild(e);setTimeout(()=>e.remove(),800);}
@@ -406,10 +403,10 @@ function enemyTurn(f){
     orb.remove();if(S!==st)return;S.freeze=false;
     S.hp--;hud();boom(true);flash('#ff3b30',.45);shake(14);sparks(me.x,me.y,'#ff6b5e',20);fx(me.x,me.y,'💥');
     if(S.hp<=0)return end(false);
-    S.busy=false;log(`😵 被打中了！還剩 ${S.hp} 條命。按空白鍵再攻擊！`,'#ff8a7a');
+    S.busy=false;log(`😵 被打中了！還剩 ${S.hp} 條命。按 F 可以裝子彈，空白鍵開砲。`,'#ff8a7a');
   },750);
 }
-/* 裝子彈：過小遊戲才裝得上。沒有時間限制，答錯不扣命 */
+/* 裝子彈：過小遊戲才裝得上。沒有時間限制；答錯換敵人攻擊 */
 function reload(){
   if(!S.playing||S.over||S.busy||S.loading)return;
   const gi=S.gun,g=GUNS[gi];
@@ -420,6 +417,7 @@ function reload(){
     if(!body.isConnected||S.over)return;
     if(ok){S.ammo[gi]=Math.min(g.max,S.ammo[gi]+g.plus);hud();tone('sine',500,1000,.15,.2);}
     note(body,ok,why);
+    if(!ok){S.busy=true;goOn(body,'👾 換敵人攻擊',()=>{closeQuiz();enemyTurn(S.target||S.foes[0]);});return;}
     goOn(body,S.ammo[gi]<g.need?'再答一題':'回戰場',()=>{
       closeQuiz();
       if(S.ammo[gi]<g.need)reload();
@@ -434,9 +432,9 @@ function end(win){
   const b=document.createElement('button');b.className='btn go';b.textContent='再玩一次';b.onclick=title;box.appendChild(b);
 }
 const RULES=`<div class="why" style="text-align:left">
-  1. <b>回合制</b>：飛碟會<b>自動鎖定</b> 🎯，按<b>空白鍵</b>攻擊（<b>Tab</b> 換目標）。<br>
-  2. <b>答對就開砲</b>；答錯換敵人攻擊，你少 1 條命（共 <b>3 條命</b>）。沒有時間限制。<br>
-  3. 子彈不夠時按 <b>F</b>，過小遊戲就能裝子彈（答錯不扣命）。<br>
+  1. <b>回合制</b>：飛碟會<b>自動鎖定</b> 🎯，按<b>發射鈕</b>或<b>空白鍵</b>開砲（<b>Tab</b> 換目標）。<br>
+  2. 子彈不夠時按 <b>F</b> 答題裝填，沒有時間限制。<br>
+  3. <b>答錯換敵人攻擊</b>，你少 1 條命（共 <b>3 條命</b>）。<br>
   4. 用數字鍵 <b>1、2、3…</b> 回答，<b>Enter</b> 繼續。<b>Q W E R</b> 換槍，<b>H</b> 看說明。<br>
   5. <b>↑↓←→</b> 移動你的飛船。<br>
   6. 🔫 打小飛碟；⚡ 可打裝甲飛碟；☄️ 和 🎯 才打得動魔王。</div>`;
@@ -449,9 +447,9 @@ function title(){
 }
 function countdown(){
   audio();document.activeElement.blur();$('modal').style.display='none';
-  placeShip();arena.scrollIntoView({block:'start'});spawn();
+  placeShip();scrollTo(0,0);spawn();
   const c=document.createElement('div');c.className='count';arena.appendChild(c);let n=3;
-  const tick=()=>{if(n){c.textContent=n--;setTimeout(tick,1000);}else{c.remove();S.playing=true;log('開打！按空白鍵攻擊鎖定的飛碟。','#ffd166');}};tick();
+  const tick=()=>{if(n){c.textContent=n--;setTimeout(tick,1000);}else{c.remove();S.playing=true;log('開打！按發射鈕或空白鍵開砲。','#ffd166');}};tick();
 }
 function help(){
   if(!S.playing||S.over||S.busy)return;
@@ -478,7 +476,7 @@ addEventListener('keydown',e=>{
   if(k==='h'){help();return;}
   if(k.length===1&&gi>=0)pickGun(gi);
   else if(k==='f')reload();
-  else if(k==='escape'){if(S.loading)closeQuiz();}
+  else if(k==='escape'){if(S.loading&&!S.busy)closeQuiz();}
   else if(k===' '){e.preventDefault();if(S.target)attack(S.target);}
   else if(/^[1-9]$/.test(k)){
     const svg=quiz.querySelector('svg'),b=svg&&svg.pick?svg.pick[k-1]:quiz.querySelectorAll('.qbody button')[k-1];
@@ -486,6 +484,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{delete keys[e.key];});
 addEventListener('blur',()=>{for(const k in keys)delete keys[k];});
+$('fireBtn').onclick=e=>{e.currentTarget.blur();attack(S.target);};
 $('reloadBtn').onclick=e=>{e.currentTarget.blur();reload();};
 $('helpBtn').onclick=e=>{e.currentTarget.blur();help();};
 $('muteBtn').onclick=e=>{e.currentTarget.blur();mute=!mute;$('muteBtn').textContent=mute?'🔇 音效關':'🔊 音效開';};
