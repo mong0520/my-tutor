@@ -22,9 +22,11 @@ body{margin:0;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",syst
 header{text-align:center;padding:20px 12px 4px}
 header h1{margin:0;font-size:1.55rem;letter-spacing:1px}
 header p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
-nav{position:sticky;top:0;z-index:10;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
-  padding:10px 8px;background:rgba(230,243,255,.92);backdrop-filter:blur(6px)}
-nav button{border:none;background:#fff;color:var(--ink);font:inherit;font-size:1rem;padding:8px 16px;border-radius:999px;
+nav{position:sticky;top:0;z-index:10;display:flex;gap:7px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;
+  padding:10px 8px;background:rgba(230,243,255,.92);backdrop-filter:blur(6px);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+@media (min-width:1060px){nav{justify-content:center}}
+nav button{flex:none;border:none;background:#fff;color:var(--ink);font:inherit;font-size:.95rem;padding:7px 13px;border-radius:999px;
   box-shadow:0 2px 8px rgba(11,58,91,.12);cursor:pointer;transition:.2s}
 nav button.on{background:var(--deep);color:#fff;transform:translateY(-1px)}
 main{max-width:920px;margin:0 auto;padding:4px 14px 40px}
@@ -83,6 +85,7 @@ tr.hl td{background:#fff1cc;font-weight:600}
 .mnemo span{background:var(--deep);color:#fff;border-radius:8px;padding:0 8px;font-weight:700;cursor:pointer}
 .mnemo span.on{background:var(--sun2)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.two.three{grid-template-columns:repeat(3,1fr)}
 .mini{background:#f4faff;border-radius:14px;padding:8px 12px;font-size:.95rem}
 .mini b{color:var(--deep)}
 .stage3d{position:relative;border-radius:18px;overflow:hidden;background:#9fd4ff;min-height:300px}
@@ -90,10 +93,90 @@ tr.hl td{background:#fff1cc;font-weight:600}
 .stage3d .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#0b3a5b;font-size:1.1rem}
 .hint3d{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.85);border-radius:10px;padding:2px 10px;font-size:.85rem;color:#22314a;transition:opacity .6s;pointer-events:none}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px}
+/* ---- 學習目標、重點整理、陷阱 ---- */
+.goal{background:linear-gradient(135deg,#0b3a5b,#1f6a96);color:#fff;border-radius:22px;padding:14px 20px;margin:14px 0}
+.goal h2{color:#fff}
+.goal ul{margin:6px 0 6px;padding-left:1.2em}
+.goal li{margin:2px 0}
+.examtag{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 12px;font-size:.85rem;margin:2px 4px 0 0}
+.sum{border-left:7px solid var(--sun)}
+.sum h3,.traps h3{margin:0 0 6px;font-size:1.12rem}
+.sum ol{margin:0 0 4px;padding-left:1.4em}
+.sum li{margin:4px 0}
+.trapline{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:6px 0;border-top:1px dashed #f2d3c7;font-size:.97rem}
+.trapline:first-of-type{border-top:none}
+.trapline .x{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1.5px}
+.trapline .o{color:var(--ok);font-weight:700}
+/* ---- 學習地圖 ---- */
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.lane{background:#f4faff;border-radius:18px;padding:10px}
+.lane h3{margin:0 0 4px;font-size:1.05rem;text-align:center}
+.node{display:block;width:100%;text-align:left;border:none;background:#fff;border-radius:14px;padding:8px 12px;margin:6px 0;
+  font:inherit;font-size:1rem;color:var(--ink);cursor:pointer;box-shadow:0 2px 8px rgba(11,58,91,.08)}
+.node:hover{outline:2px solid var(--sky)}
+.node small{display:block;color:var(--muted);font-size:.82rem;line-height:1.4}
+.bar{height:7px;border-radius:4px;background:#e3edf5;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:4px;transition:width .5s}
+.down{text-align:center;color:#9bb0c4;font-size:.9rem;line-height:1}
+.causes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.causes div{border-radius:14px;padding:10px 14px;background:#fff7e6;font-size:.96rem}
+/* ---- 勾選題、配對題 ---- */
+.check .item{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px dashed #eadfc4;cursor:pointer}
+.check .item:first-of-type{border-top:none}
+.check .box{flex:none;width:30px;height:30px;border:2px solid #c9b88f;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;background:#fff;color:#fff}
+.check .item.on .box{background:var(--sky);border-color:var(--sky)}
+.check.done .item{cursor:default}
+.check .item.good .box{background:var(--ok);border-color:var(--ok)}
+.check .item.bad .box{background:var(--bad);border-color:var(--bad)}
+.check .ex{display:none;font-size:.9rem;color:var(--deep);margin-top:2px}
+.check.done .ex{display:block}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.btn{border:none;background:var(--deep);color:#fff;font:inherit;font-size:1rem;padding:8px 20px;border-radius:999px;cursor:pointer}
+.btn:hover{filter:brightness(1.15)}
+.btn.ghost{background:#fff;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
+.btn.sm{font-size:.88rem;padding:4px 12px}
+.result{font-weight:700;color:var(--deep)}
+.mrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0;border-top:1px dashed #eadfc4}
+.mrow:first-of-type{border-top:none}
+.mrow select{font:inherit;font-size:.98rem;padding:3px 6px;border-radius:9px;border:2px solid #cfe3f2;background:#fff;color:var(--ink)}
+.mrow.good select{border-color:var(--ok);background:#e3f6f3}
+.mrow.bad select{border-color:var(--bad);background:#fde9e3}
+.mrow .ans{font-size:.9rem;color:var(--bad)}
+/* ---- 方位 ---- */
+.dirlbl{cursor:pointer;font-weight:700}
+.dirlbl:hover{fill:var(--sun2)}
+/* ---- 光年 ---- */
+.ly{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;align-items:center;margin-top:8px;font-size:.95rem}
+.ly .lbar{height:18px;border-radius:9px;background:linear-gradient(90deg,#ffd166,#f3722c);position:relative;min-width:6px}
+.ly .lbar span{position:absolute;left:calc(100% + 8px);top:-3px;white-space:nowrap;color:var(--deep);font-size:.9rem}
+/* ---- 比較表 ---- */
+.cmp th,.cmp td{padding:6px;font-size:.92rem;text-align:left}
+.cmp td:first-child{white-space:nowrap;font-weight:700}
+/* ---- 模擬考 ---- */
+.exsec h3{margin:0 0 6px;font-size:1.12rem}
+.exq{border-top:1px dashed #dbe6ef;padding:10px 0}
+.exq:first-of-type{border-top:none}
+.exq .qt{margin:0 0 6px}
+.exq .qt b{color:var(--sky)}
+.exq.ok{background:linear-gradient(90deg,#e3f6f3,transparent 60%)}
+.exq.ng{background:linear-gradient(90deg,#fde9e3,transparent 60%)}
+.exq .fb{display:none;font-size:.92rem;color:var(--deep);margin-top:6px}
+.graded .exq .fb{display:block}
+.graded .opt{cursor:default}
+.opt.sel{background:var(--sky);border-color:var(--sky);color:#fff}
+.opt.ans{box-shadow:0 0 0 3px var(--ok)}
+.score{font-size:3rem;font-weight:800;color:var(--sun2);line-height:1}
+.secbar{display:grid;grid-template-columns:150px 1fr 70px;gap:8px;align-items:center;font-size:.92rem;margin:4px 0}
+.secbar .bar{margin:0;height:12px}
+.gold{color:var(--sun2)}
+@media (max-width:760px){
+  .map{grid-template-columns:1fr}
+  .causes{grid-template-columns:1fr}
+}
 @media (max-width:560px){
   body{font-size:17px}
   header h1{font-size:1.3rem}
-  .two{grid-template-columns:1fr}
+  .two,.two.three{grid-template-columns:1fr}
   .pcard{flex-direction:column;align-items:flex-start}
 }
 </style>
@@ -106,16 +189,73 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
 </header>
 
 <nav id="nav">
-  <button data-go="s1" class="on">① 影子與高度角</button>
+  <button data-go="s0" class="on">🧭 學習地圖</button>
+  <button data-go="s1">① 方位與高度角</button>
   <button data-go="s2">② 太陽怎麼走</button>
   <button data-go="s3">③ 八大行星</button>
-  <button data-go="s4">④ 星空與北極星</button>
+  <button data-go="s4">④ 北極星</button>
+  <button data-go="s5">⑤ 四季星空</button>
+  <button data-go="s6">⑥ 星座盤</button>
+  <button data-go="s7">📝 模擬考</button>
 </nav>
 
 <main>
 
-<!-- ============ 1. 影子與高度角 ============ -->
-<section id="s1" class="on">
+<!-- ============ 0. 學習地圖 ============ -->
+<section id="s0" class="on">
+  <div class="goal">
+    <h2>🧭 這個單元在學什麼？</h2>
+    <p style="margin:4px 0 0">一句話：<b>站在地球上看天空</b>。白天看太陽、晚上看星星，找出它們<b>怎麼動</b>，再想想<b>為什麼這樣動</b>。</p>
+  </div>
+  <div class="card">
+    <h2>學習地圖</h2>
+    <p class="hook">建議照 ①→⑥ 的順序學，最後做 📝 模擬考。綠色長條是每一區「想一想」答對的比例。</p>
+    <div class="map" id="map"></div>
+    <div class="causes">
+      <div><b>🌍 地球自己轉（自轉）：一天轉一圈</b><br>➜ 太陽東升西落，高度角早晚低、中午高<br>➜ 晚上的星星繞著北極星轉</div>
+      <div><b>☀️ 地球繞著太陽轉（公轉）：一年轉一圈</b><br>➜ 四季看到的星座不一樣<br>➜ 再加上地球是「斜斜的」轉，所以四季的太陽路線、高度角、白天長短也不一樣</div>
+    </div>
+    <p class="hook" style="margin-top:8px;font-size:.88rem">（自轉、公轉是延伸知識，幫你把重點串起來，考卷不會直接考）</p>
+  </div>
+  <div class="card sum">
+    <h3>⏱️ 考前一分鐘：一定要記住的數字與名字</h3>
+    <ol id="cheat"></ol>
+  </div>
+  <div class="card traps">
+    <h3>⚠️ 最常考的陷阱（<span class="x" style="color:var(--bad)">紅色是錯的說法</span> ➜ <span style="color:var(--ok);font-weight:700">綠色才對</span>）</h3>
+    <div id="allTraps"></div>
+  </div>
+  <div class="card" id="homeExam"></div>
+</section>
+
+<!-- ============ 1. 方位與高度角 ============ -->
+<section id="s1">
+  <div class="goal">
+    <h2>① 方位與高度角</h2>
+    <ul>
+      <li>會用<b>方位</b>和<b>高度角</b>說出太陽在哪裡</li>
+      <li>知道<b>影子在太陽的相反方向</b>，高度角越大影子越短</li>
+      <li>會正確使用<b>太陽觀測器</b></li>
+    </ul>
+    <span class="examtag">考卷：是非 2、3</span><span class="examtag">做一做 1</span>
+  </div>
+  <div class="card">
+    <h2>太陽在哪一方？看影子就知道</h2>
+    <p class="hook">從上面往下看（像地圖：上北、下南、左西、右東）。拖曳太陽繞一圈，看影子跑去哪。</p>
+    <svg id="dirSvg" viewBox="0 0 440 440" style="max-width:430px;margin:0 auto" aria-label="太陽方位與影子方向"></svg>
+    <div class="controls">
+      <button class="pill" id="dirGame">🎯 考考我</button>
+      <span id="dirMsg" class="result"></span>
+    </div>
+    <div class="readout">
+      <div class="stat">太陽在<b id="dirSun">東南方</b></div>
+      <div class="stat">影子在<b id="dirShadow">西北方</b></div>
+    </div>
+    <div class="tips">
+      <span class="chip">影子永遠在太陽的「相反方向」</span>
+      <span class="chip blue">在台灣，太陽大多在南邊的天空</span>
+    </div>
+  </div>
   <div class="card">
     <h2>影子為什麼會變長、變短？</h2>
     <p class="hook">拖拉太陽的高度，看看影子怎麼變。</p>
@@ -196,11 +336,25 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
     </div>
   </div>
 
+  <div class="card quiz">
+    <h3>✅ 做一做：使用太陽觀測器，哪些做法是對的？（把對的打勾，再按「對答案」）</h3>
+    <div class="check" id="check1"></div>
+  </div>
+  <div class="card sum" data-sum="s1"></div>
   <div class="card quiz" id="quiz1"></div>
 </section>
 
 <!-- ============ 2. 太陽怎麼走 ============ -->
 <section id="s2">
+  <div class="goal">
+    <h2>② 太陽怎麼走</h2>
+    <ul>
+      <li><b>一天中</b>：東升西落；高度角由小變大（中午最大）再變小</li>
+      <li><b>一年中</b>：夏至偏北、最高、白天最長；冬至偏南、最低、白天最短；春分秋分正東升正西落</li>
+      <li>會<b>看懂觀測紀錄表</b>，並推算其他時間的方位和高度角</li>
+    </ul>
+    <span class="examtag">考卷：是非 1</span><span class="examtag">選擇 3、4、5、9</span><span class="examtag">做一做 3</span>
+  </div>
   <div class="card">
     <h2>太陽一天怎麼走？四季一樣嗎？</h2>
     <p class="hook" id="hook2">在操場面向南方：左手是東、右手是西。拉時間，看太陽、影子和高度角。</p>
@@ -260,8 +414,42 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
       <div class="daybar"><span id="daySpan"></span></div>
     </div>
     <div class="tips" id="seasonTips"></div>
-    <details>
-      <summary>看嘉義地區的觀測紀錄表（考卷上的表）</summary>
+  </div>
+
+  <div class="card">
+    <h2>一整年：太陽高度角和白天長短怎麼變？</h2>
+    <p class="hook">拉日期，看「中午 12 時」和「上午 10 時」的高度角，還有白天有多長（嘉義）。</p>
+    <svg id="yearSvg" viewBox="0 0 720 380" aria-label="一年中太陽高度角與白天長短"></svg>
+    <div class="controls">
+      <label for="doy2">日期</label>
+      <input type="range" id="doy2" min="1" max="365" value="172">
+    </div>
+    <div class="controls" id="yearBtns">
+      <button class="pill" data-doy="80">春分 3/21</button>
+      <button class="pill" data-doy="172">夏至 6/21</button>
+      <button class="pill" data-doy="266">秋分 9/23</button>
+      <button class="pill" data-doy="356">冬至 12/22</button>
+      <button class="pill" data-doy="335">考卷：12/1</button>
+    </div>
+    <div class="readout">
+      <div class="stat">日期<b id="yDate">-</b></div>
+      <div class="stat">中午高度角<b id="yNoon">-</b></div>
+      <div class="stat">上午 10 時<b id="y10">-</b></div>
+      <div class="stat">白天<b id="yLen">-</b></div>
+      <div class="stat">日出方位<b id="yRise">-</b></div>
+    </div>
+    <div class="tips">
+      <span class="chip">夏至 ➜ 冬至：太陽一天比一天低</span>
+      <span class="chip">冬至 ➜ 夏至：太陽一天比一天高</span>
+      <span class="chip blue">同一個時間，冬天的高度角比夏天小很多</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>看懂觀測紀錄表</h2>
+    <p class="hook">考卷上的嘉義地區紀錄表。上面選的季節會用黃色標出來。</p>
+    <details open>
+      <summary>嘉義地區一年四季代表日的太陽觀測紀錄</summary>
       <table id="recTable">
         <tr><th></th><th></th><th>6時</th><th>9時</th><th>12時</th><th>15時</th><th>18時</th><th>日出／日落</th></tr>
         <tr data-s="eq"><td rowspan="2">春分</td><td>方位</td><td>未日出</td><td>東偏南</td><td>南</td><td>西偏南</td><td>西</td><td rowspan="2">6:02／18:09</td></tr>
@@ -274,12 +462,27 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
         <tr data-s="win"><td>高度角</td><td>無</td><td>27</td><td>43</td><td>25</td><td>無</td></tr>
       </table>
     </details>
+    <p class="hook" style="margin-top:8px;font-size:.9rem">讀表小技巧：<b>先看同一行（同一天）左右比</b>，就是一天的變化；<b>再看同一欄（同一時間）上下比</b>，就是四季的變化。</p>
   </div>
+  <div class="card quiz">
+    <h3>✅ 做一做：從紀錄表可以發現哪些現象？（把對的打勾）</h3>
+    <div class="check" id="check2"></div>
+  </div>
+  <div class="card sum" data-sum="s2"></div>
   <div class="card quiz" id="quiz2"></div>
 </section>
 
 <!-- ============ 3. 八大行星 ============ -->
 <section id="s3">
+  <div class="goal">
+    <h2>③ 太陽系與八大行星</h2>
+    <ul>
+      <li>分得出<b>恆星</b>（自己發光發熱）、<b>行星</b>、<b>衛星</b></li>
+      <li>太陽系的中心是<b>太陽</b>；背出行星順序「水金地火木土天海」</li>
+      <li>記住每顆行星「最…」的特徵</li>
+    </ul>
+    <span class="examtag">考卷：是非 4、5、6</span><span class="examtag">選擇 1、10</span><span class="examtag">做一做 2</span>
+  </div>
   <div class="card">
     <h2>太陽系的八大行星</h2>
     <p class="hook">點一顆行星，或點下面的「誰最…？」</p>
@@ -320,11 +523,34 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
       </div>
     </div>
   </div>
+  <div class="card">
+    <h2>恆星、行星、衛星，差在哪？</h2>
+    <div class="two three">
+      <div class="mini"><b>⭐ 恆星</b><br>自己會<b>發光發熱</b>。<br>例：太陽、北極星、織女星（晚上看到的星星幾乎都是恆星）</div>
+      <div class="mini"><b>🪐 行星</b><br>繞著恆星轉，自己<b>不會發光</b>，是反射太陽光。<br>例：地球、火星、木星</div>
+      <div class="mini"><b>🌙 衛星</b><br>繞著行星轉。<br>例：月球繞著地球轉</div>
+    </div>
+    <div id="sortQ" style="margin-top:10px"></div>
+  </div>
+  <div class="card quiz">
+    <h3>✅ 做一做：把行星的代號選進去</h3>
+    <div id="match3"></div>
+  </div>
+  <div class="card sum" data-sum="s3"></div>
   <div class="card quiz" id="quiz3"></div>
 </section>
 
 <!-- ============ 4. 星空 ============ -->
 <section id="s4">
+  <div class="goal">
+    <h2>④ 星座與北極星</h2>
+    <ul>
+      <li>知道什麼是<b>星座</b>：古人把較亮的相鄰星星用假想線條連起來</li>
+      <li>北極星在<b>小熊座</b>尾巴、在北方天空<b>幾乎不動</b>；它<b>不是最亮的星</b></li>
+      <li>會用<b>北斗七星</b>（春夏）和<b>仙后座</b>（秋冬）找北極星；星星繞北極星<b>逆時針</b>轉</li>
+    </ul>
+    <span class="examtag">考卷：是非 7、8</span><span class="examtag">選擇 6</span><span class="examtag">做一做 4</span>
+  </div>
   <div class="card">
     <h2>北極星：天上的「定點」</h2>
     <p class="hook">面向北方。讓時間跑起來，看誰不動、誰在轉。</p>
@@ -363,26 +589,157 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
     </div>
   </div>
 
+  <div class="card quiz">
+    <h3>✅ 做一做：關於北極星，哪些是對的？（把對的打勾）</h3>
+    <div class="check" id="check4"></div>
+  </div>
+  <div class="card sum" data-sum="s4"></div>
+  <div class="card quiz" id="quiz4"></div>
+</section>
+
+<!-- ============ 5. 四季星空 ============ -->
+<section id="s5">
+  <div class="goal">
+    <h2>⑤ 四季星空</h2>
+    <ul>
+      <li>知道<b>不同季節</b>同一時間、同一地點，看到的星座<b>不一樣</b>，並說得出原因</li>
+      <li>記住四季代表星座：<b>春</b>獅子座、<b>夏</b>天蠍座和夏季大三角、<b>秋</b>飛馬座、<b>冬</b>獵戶座</li>
+      <li>知道星星很遠，距離要用<b>光年</b></li>
+    </ul>
+    <span class="examtag">考卷：是非 10</span><span class="examtag">選擇 2、8</span>
+  </div>
   <div class="card">
-    <h2>四季星空不一樣</h2>
-    <p class="hook">把亮星用想像的線連起來，就是「星座」。</p>
-    <svg id="seasonSvg" viewBox="0 0 720 300" aria-label="夏季與冬季星空">
-      <rect width="720" height="300" rx="16" fill="url(#nightG)"/>
-      <g id="bgStars5"></g>
-      <g id="seasonSky"></g>
-    </svg>
+    <h2>為什麼四季看到的星座不一樣？</h2>
+    <p class="hook">地球一年繞太陽一圈。晚上我們「背對太陽」，只看得到夜晚那一邊的星座；太陽那一邊的星座被陽光蓋住了。</p>
+    <div id="orbit3d" class="stage3d" style="background:#050b1f"><div class="loading" style="color:#cfe0ff">🌌 3D 太陽系載入中…</div></div>
+    <svg id="orbit2d" viewBox="0 0 560 560" style="display:none;max-width:520px;margin:0 auto" aria-label="地球繞太陽與四季星座"></svg>
     <div class="controls">
-      <button class="pill sum on" data-sky="summer">夏季星空</button>
-      <button class="pill win" data-sky="winter">冬季星空</button>
-      <button class="pill" id="lineBtn">隱藏連線</button>
+      <button class="pill" data-doyset="105">春 4月</button>
+      <button class="pill" data-doyset="227">夏 8月</button>
+      <button class="pill" data-doyset="288">秋 10月</button>
+      <button class="pill" data-doyset="15">冬 1月</button>
     </div>
-    <div class="tips" id="skyTips"></div>
-    <div class="two">
-      <div class="mini"><b>🌟 星星有多遠？</b><br>遠到要用「光年」：光走一年的距離。</div>
-      <div class="mini"><b>🧭 看星星的工具</b><br>星座盤：配合高度角透明片，看方位和高度角。<br>天文 APP：直接和天空比對，也能看不同時間，不需要透明片。</div>
+    <div class="controls">
+      <label for="doy5">日期</label>
+      <input type="range" id="doy5" min="1" max="365" value="227">
+      <button class="pill" id="yearPlay">▶ 轉一年</button>
+    </div>
+    <div class="readout">
+      <div class="stat">日期<b id="o5Date">-</b></div>
+      <div class="stat">晚上看得到<b id="o5See">-</b></div>
+      <div class="stat">被太陽蓋住、看不到<b id="o5Hide">-</b></div>
     </div>
   </div>
-  <div class="card quiz" id="quiz4"></div>
+
+  <div class="card">
+    <h2>晚上的星空長什麼樣子？</h2>
+    <p class="hook">把整片天空畫成一個圓：<b>圓心是頭頂</b>、<b>外圈是地平線</b>。想像躺在操場上、頭朝北方往上看（所以東在左、西在右）。</p>
+    <svg id="allsky" viewBox="0 0 560 560" style="max-width:540px;margin:0 auto" aria-label="全天星空圖">
+      <defs>
+        <radialGradient id="skyDisc" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0a1534"/><stop offset="1" stop-color="#1d3366"/></radialGradient>
+      </defs>
+      <g id="allskyG"></g>
+    </svg>
+    <div class="controls">
+      <label for="hr5">時刻</label>
+      <input type="range" id="hr5" min="18" max="30" step="0.25" value="21">
+      <b id="hr5Out" style="min-width:56px">21:00</b>
+    </div>
+    <div class="controls">
+      <button class="pill on" id="skyLines">星座連線</button>
+      <button class="pill on" id="skyNames">名字</button>
+    </div>
+    <div class="tips" id="skyTips"></div>
+    <table class="cmp" style="margin-top:12px">
+      <tr><th>季節</th><th>晚上容易看到</th><th>好記的亮星</th></tr>
+      <tr><td style="color:#43aa8b">春</td><td>獅子座、牧夫座、室女座</td><td>春季大三角：大角星、角宿一、五帝座一</td></tr>
+      <tr><td style="color:#f3722c">夏</td><td>天蠍座、天琴座、天鷹座、天鵝座</td><td><b>夏季大三角：織女星、牛郎星、天津四</b>；天蠍座的紅色心宿二</td></tr>
+      <tr><td style="color:#c08a1e">秋</td><td>飛馬座、仙女座</td><td>秋季四邊形（飛馬座的四顆星）</td></tr>
+      <tr><td style="color:#277da1">冬</td><td><b>獵戶座</b>、大犬座、小犬座、金牛座、雙子座</td><td>冬季大三角：參宿四、天狼星、南河三；獵戶座腰帶三顆星</td></tr>
+      <tr><td>北方</td><td>北斗七星（大熊座）、仙后座、小熊座</td><td>用來找北極星：春夏看北斗七星、秋冬看仙后座</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>星星有多遠？用「光年」</h2>
+    <p class="hook"><b>光年是距離的單位</b>（不是時間）：光走一年的距離，大約 9 兆 4600 億公里。用公里寫太大了，所以星星之間的距離要用光年。</p>
+    <div class="ly" id="lyBox"></div>
+    <p class="hook" style="margin-top:8px;font-size:.88rem">長條是「放大比例」畫的：每往右一格，距離就多很多倍。</p>
+  </div>
+  <div class="card sum" data-sum="s5"></div>
+  <div class="card quiz" id="quiz5"></div>
+</section>
+
+<!-- ============ 6. 星座盤 ============ -->
+<section id="s6">
+  <div class="goal">
+    <h2>⑥ 星座盤與觀星工具</h2>
+    <ul>
+      <li>星座盤<b>把立體的天空用平面來表示</b>，配合<b>高度角透明片</b>看方位和高度角</li>
+      <li>會使用星座盤：<b>日期對準時刻</b>、<b>面向哪一方就把那一方朝下</b>舉到頭上</li>
+      <li>知道天文軟體、天文 APP 能做什麼（<b>不需要</b>高度角透明片）</li>
+    </ul>
+    <span class="examtag">考卷：是非 9</span><span class="examtag">選擇 7</span>
+  </div>
+  <div class="card">
+    <h2>轉一轉星座盤</h2>
+    <p class="hook">外圈的<b>日期</b>跟著星盤一起轉，蓋子上的<b>時刻</b>不動。把日期對到時刻，窗戶裡就是那時候的星空。也可以直接拖曳星盤轉動。</p>
+    <svg id="plani" viewBox="0 0 600 600" style="max-width:560px;margin:0 auto;touch-action:none" aria-label="星座盤"></svg>
+    <div class="controls">
+      <label for="pDoy">日期</label>
+      <input type="range" id="pDoy" min="1" max="365" value="347">
+      <b id="pDoyOut" style="min-width:76px">12月13日</b>
+    </div>
+    <div class="controls">
+      <label for="pHr">時刻</label>
+      <input type="range" id="pHr" min="18" max="30" step="0.25" value="21">
+      <b id="pHrOut" style="min-width:56px">21:00</b>
+    </div>
+    <div class="controls" id="faceBtns">
+      <label>面向</label>
+      <button class="pill" data-face="N">北方</button>
+      <button class="pill" data-face="E">東方</button>
+      <button class="pill on" data-face="S">南方</button>
+      <button class="pill" data-face="W">西方</button>
+      <button class="pill on" id="altSheet">高度角透明片</button>
+    </div>
+    <div class="readout">
+      <div class="stat">怎麼對<b id="pHow">-</b></div>
+      <div class="stat">看得到的星座<b id="pSee" style="font-size:1rem">-</b></div>
+    </div>
+    <div class="sum" style="margin-top:12px;padding:8px 14px;border-radius:14px;background:#fffaf0">
+      <b>使用步驟</b>
+      <ol style="margin:4px 0;padding-left:1.4em">
+        <li>轉動星盤，把<b>觀測的日期</b>對準<b>觀測的時刻</b>。</li>
+        <li>面向哪一個方位，就把星座盤上那個方位的字<b>轉到下面</b>，舉到頭上和天空比對。</li>
+        <li>疊上<b>高度角透明片</b>，就能讀出星星的方位和高度角。</li>
+        <li>晚上用紅色玻璃紙包住手電筒照星座盤，眼睛比較不會被光刺到。</li>
+      </ol>
+    </div>
+  </div>
+  <div class="card">
+    <h2>星座盤 vs. 天文軟體、APP</h2>
+    <table class="cmp">
+      <tr><th></th><th>星座盤</th><th>天文軟體／天文 APP</th></tr>
+      <tr><td>怎麼表示天空</td><td>把立體的天空畫成平面</td><td>在螢幕上模擬星星在夜空的位置</td></tr>
+      <tr><td>不同時間的星空</td><td>自己轉動，把日期對準時刻</td><td>直接調整日期、時間</td></tr>
+      <tr><td>和實際星空比對</td><td>舉到頭上比對</td><td>手機對著天空就能比對</td></tr>
+      <tr><td>高度角透明片</td><td><b>要</b>（看方位和高度角）</td><td><b class="gold">不需要</b> ← 常考！</td></tr>
+    </table>
+  </div>
+  <div class="card sum" data-sum="s6"></div>
+  <div class="card quiz" id="quiz6"></div>
+</section>
+
+<!-- ============ 7. 模擬考 ============ -->
+<section id="s7">
+  <div class="goal">
+    <h2>📝 模擬考</h2>
+    <p style="margin:4px 0">和學校考卷一樣的題型：<b>是非 10 題（30 分）</b>、<b>選擇 10 題（30 分）</b>、<b>做一做 4 大題（40 分）</b>。每次抽的題目都不一樣，交卷後會告訴你哪一區要再複習。</p>
+  </div>
+  <div class="card" id="examIntro"></div>
+  <div id="examBox"></div>
+  <div class="card" id="examResult" style="display:none"></div>
 </section>
 
 </main>
@@ -396,29 +753,55 @@ const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
 function setA(e,attrs){for(const k in attrs)e.setAttribute(k,attrs[k]);}
 
+/* ---------- 學習進度（存在這台電腦的瀏覽器裡） ---------- */
+const KEY='sci5a-u3-v1';
+const Prog=(function(){
+  let st={q:{},exam:[],wrong:[]};
+  try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s);}catch(e){}
+  const reg={};                       // boxId -> {sec,n}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+  return {
+    st,save,
+    register(box,n){const s=$(box).closest('section');reg[box]={sec:s?s.id:'',n};},
+    mark(box,i){st.q[box+':'+i]=1;save();},
+    sec(sec){let ok=0,n=0;for(const b in reg){if(reg[b].sec!==sec)continue;n+=reg[b].n;for(let i=0;i<reg[b].n;i++)if(st.q[b+':'+i])ok++;}return {ok,n};},
+    reset(){st.q={};st.exam=[];st.wrong=[];save();}
+  };
+})();
+
 /* ---------- 分頁 ---------- */
 const navBtns=document.querySelectorAll('#nav button');
-navBtns.forEach(b=>b.addEventListener('click',()=>{
-  navBtns.forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.go));
-  window.scrollTo({top:0,behavior:'smooth'});
-}));
+const onShow={};
+function go(id,noScroll){
+  if(!$(id))id='s0';
+  navBtns.forEach(x=>x.classList.toggle('on',x.dataset.go===id));
+  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===id));
+  const nb=[...navBtns].find(x=>x.dataset.go===id);if(nb)nb.scrollIntoView({block:'nearest',inline:'center'});
+  if(history.replaceState)history.replaceState(null,'','#'+id);
+  if(onShow[id])onShow[id]();
+  if(!noScroll)window.scrollTo({top:0,behavior:'smooth'});
+}
+navBtns.forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+window.goSec=go;
+const SECNAME={s1:'① 方位與高度角',s2:'② 太陽怎麼走',s3:'③ 八大行星',s4:'④ 北極星',s5:'⑤ 四季星空',s6:'⑥ 星座盤'};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
 
 /* ---------- 想一想（小測驗） ---------- */
-function makeQuiz(boxId,list){
+function makeQuiz(boxId,list,title){
   const box=$(boxId);
-  box.innerHTML='<h3>✏️ 想一想</h3>';
-  list.forEach(item=>{
+  box.innerHTML='<h3>'+(title||'✏️ 想一想')+'</h3>';
+  Prog.register(boxId,list.length);
+  list.forEach((item,qi)=>{
     const q=document.createElement('div');q.className='q';
-    q.innerHTML='<p>'+item.q+'</p>';
+    q.innerHTML='<p>'+item.q+(Prog.st.q[boxId+':'+qi]?' <span title="答對過" style="color:var(--ok)">✔</span>':'')+'</p>';
     const opts=document.createElement('div');opts.className='opts';
     const why=document.createElement('div');why.className='why';why.textContent=item.why;
     item.o.forEach((t,i)=>{
       const b=document.createElement('button');b.className='opt';b.textContent=t;
       b.addEventListener('click',()=>{
         if(q.dataset.done)return;
-        if(i===item.a){b.classList.add('right');q.dataset.done=1;why.textContent='👍 '+item.why;why.classList.add('show');}
-        else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),700);why.textContent='再想想：'+item.hint;why.classList.add('show');}
+        if(i===item.a){b.classList.add('right');q.dataset.done=1;why.textContent='👍 '+item.why;why.classList.add('show');if(!q.dataset.miss)Prog.mark(boxId,qi);}
+        else{q.dataset.miss=1;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),700);why.textContent='再想想：'+item.hint;why.classList.add('show');}
       });
       opts.appendChild(b);
     });
@@ -426,6 +809,65 @@ function makeQuiz(boxId,list){
   });
 }
 const TF=['○ 對','✕ 錯'];
+
+/* ---------- 勾選題：把對的打勾 ---------- */
+function checkWidget(box,items,onDone){
+  box.innerHTML='';box.classList.add('check');box.classList.remove('done');
+  const rows=items.map(it=>{
+    const r=document.createElement('div');r.className='item';
+    r.innerHTML='<span class="box">✓</span><div><div>'+it.t+'</div><div class="ex"></div></div>';
+    r.addEventListener('click',()=>{if(!box.classList.contains('done'))r.classList.toggle('on');});
+    box.appendChild(r);return r;
+  });
+  const grade=()=>{
+    box.classList.add('done');let ok=0;
+    rows.forEach((r,i)=>{
+      const on=r.classList.contains('on'),it=items[i],good=on===it.a;if(good)ok++;
+      r.classList.add(good?'good':'bad');
+      r.querySelector('.box').textContent=it.a?'✓':'✕';
+      r.querySelector('.ex').textContent=(good?'👍 ':(it.a?'❗ 這句是對的，要打勾。':'❗ 這句是錯的，不能打勾。'))+(it.ex||'');
+    });
+    return ok;
+  };
+  return {grade,rows};
+}
+function makeCheck(boxId,pool,n){
+  const box=$(boxId);
+  const wrap=document.createElement('div');
+  box.parentNode.insertBefore(wrap,box.nextSibling);
+  Prog.register(boxId,1);
+  function start(){
+    const items=n?shuffle(pool).slice(0,n):pool;
+    const w=checkWidget(box,items);
+    wrap.innerHTML='';wrap.className='btnrow';
+    const b=document.createElement('button');b.className='btn';b.textContent='對答案';
+    const res=document.createElement('span');res.className='result';
+    b.addEventListener('click',()=>{
+      if(box.classList.contains('done')){start();return;}
+      const ok=w.grade();res.textContent=`答對 ${ok} / ${items.length} 句`+(ok===items.length?' 🎉 全對！':'');
+      if(ok===items.length)Prog.mark(boxId,0);
+      b.textContent='🔄 換一組再練';
+    });
+    wrap.append(b,res);
+  }
+  start();
+}
+
+/* ---------- 配對題 ---------- */
+function matchWidget(box,items,choices){
+  box.innerHTML='';
+  const sels=items.map(it=>{
+    const r=document.createElement('div');r.className='mrow';
+    const s=document.createElement('select');
+    s.innerHTML='<option value="">選一個</option>'+choices.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
+    const t=document.createElement('span');t.textContent=it.t;
+    const a=document.createElement('span');a.className='ans';
+    r.append(s,t,a);box.appendChild(r);return {r,s,a};
+  });
+  const grade=()=>{let ok=0;sels.forEach((x,i)=>{const good=+x.s.value===items[i].a&&x.s.value!=='';if(good)ok++;
+    x.r.classList.add(good?'good':'bad');x.s.disabled=true;if(!good)x.a.textContent='➜ 答案：'+choices[items[i].a];});return ok;};
+  return {grade};
+}
 
 /* =========================================================
    1. 影子與高度角
@@ -492,7 +934,8 @@ const TF=['○ 對','✕ 錯'];
   makeQuiz('quiz1',[
     {q:'太陽高度角越大，物體的影子越長。',o:TF,a:1,why:'高度角越大，太陽越高，影子越短。',hint:'把太陽拉高一點，看影子。'},
     {q:'用太陽觀測器時，高度角是哪兩條線的夾角？',o:['吸管和棉線','棉線和地面','吸管和地面'],a:1,why:'棉線（從吸管頂到影子末端）和地面的夾角。',hint:'按「哪個角才是高度角？」看看。'},
-    {q:'同一時間、同一地點，把吸管換成更長的，量到的高度角會？',o:['變大','不變','變小'],a:1,why:'影子變長，但角度一樣，吸管長短不影響結果。',hint:'按「吸管（竿子）變長」比比看兩個角。'}
+    {q:'同一時間、同一地點，把吸管換成更長的，量到的高度角會？',o:['變大','不變','變小'],a:1,why:'影子變長，但角度一樣，吸管長短不影響結果。',hint:'按「吸管（竿子）變長」比比看兩個角。'},
+    {q:'上午太陽在東南方，竿子的影子會在哪一方？',o:['東南方','西北方','東北方','西南方'],a:1,why:'影子在太陽的相反方向：東南的相反是西北。',hint:'到最上面的方位圖，把太陽拖到東南方看看。'}
   ]);
 })();
 
@@ -614,7 +1057,9 @@ const TF=['○ 對','✕ 錯'];
     {q:'同一天裡，太陽的高度角會怎麼變？',o:['由大變小，再變大','由小變大，再變小','一直不變'],a:1,why:'早上低、中午最高、傍晚又變低。',hint:'按「播放一天」，看高度角的數字。'},
     {q:'11月某天上午 10 時，太陽在東南方。同一天下午 4 時，太陽大約在哪裡？',o:['西方','東北方','西南方','西北方'],a:2,why:'上午在東邊、下午到西邊；秋冬太陽偏南，所以是西南方。',hint:'選「冬至」，把時間拉到 16:00 看看。'},
     {q:'一年中，日出、日落最偏北的是哪個季節？',o:['夏季','冬季'],a:0,why:'夏至東偏北升起、西偏北落下。',hint:'比一比夏至和冬至，太陽從哪邊升起。'},
-    {q:'6月21日上午10時高度角是 66°，12月1日同一時間，最可能是幾度？',o:['35°','66°','70°','80°'],a:0,why:'冬天太陽比較低，高度角比夏天小很多。',hint:'冬天的太陽比夏天高還是低？'}
+    {q:'6月21日上午10時高度角是 66°，12月1日同一時間，最可能是幾度？',o:['35°','66°','70°','80°'],a:0,why:'冬天太陽比較低，高度角比夏天小很多。',hint:'到「一整年」圖表按「考卷：12/1」看看。'},
+    {q:'春分和秋分，太陽從哪裡升起？',o:['東偏北','正東','東偏南'],a:1,why:'春分、秋分正東升起、正西落下，兩天的路線大致相同。',hint:'選「春分・秋分」，把時間拉到早上 6 點。'},
+    {q:'冬至中午 12 時，嘉義的太陽高度角大約是幾度？',o:['90°','66°','43°'],a:2,why:'冬至中午約 43°，是一年中最低的。',hint:'看紀錄表冬至那一行的 12 時。'}
   ]);
 })();
 
@@ -700,7 +1145,7 @@ const TF=['○ 對','✕ 錯'];
    ========================================================= */
 (function(){
   function sprinkle(gid,w,h,n){const sg=$(gid);for(let i=0;i<n;i++){const c=el('circle',{cx:Math.random()*w,cy:Math.random()*h,r:Math.random()*1.1+.3,fill:'#fff',opacity:Math.random()*.5+.15},sg);}}
-  sprinkle('bgStars4',720,400,90);sprinkle('bgStars5',720,300,70);
+  sprinkle('bgStars4',720,400,90);
   // 以北極星為中心的極座標：r 正比於 (90-赤緯)，角度由時角決定
   const PX=360, PY=250, K=5.6, LST=8;
   function pos(ra,dec){const H=rad((LST-ra)*15), r=(90-dec)*K;return [PX-r*Math.sin(H), PY-r*Math.cos(H), r, Math.atan2(-(r*Math.cos(H)), -(r*Math.sin(H)))];}
@@ -761,62 +1206,722 @@ const TF=['○ 對','✕ 錯'];
   $('guideBtn').addEventListener('click',e=>{showGuide=!showGuide;e.target.classList.toggle('on',showGuide);draw();});
   draw();
 
-  // ---- 四季星空 ----
-  const SKY={
-    summer:{
-      stars:[
-        {n:'織女星',x:230,y:80,r:5,c:'#e8f1ff'},{n:'天津四',x:450,y:58,r:4.2,c:'#ffffff'},{n:'牛郎星',x:330,y:225,r:4.6,c:'#fffbe8'},
-        {x:345,y:212,r:2},{x:316,y:240,r:2},{x:218,y:96,r:1.8},{x:240,y:98,r:1.8},
-        {x:455,y:95,r:2},{x:430,y:118,r:2},{x:475,y:120,r:2},{x:462,y:150,r:1.8},
-        {x:575,y:58,r:2.4},{x:570,y:80,r:2.4},{x:565,y:102,r:2},{x:588,y:116,r:2},{n:'心宿二',x:605,y:135,r:4.4,c:'#ff7b54'},
-        {x:614,y:156,r:2},{x:622,y:180,r:2.2},{x:626,y:204,r:2},{x:620,y:228,r:2},{x:628,y:248,r:2.2},{x:650,y:262,r:2.4},{x:674,y:254,r:2.2},{x:684,y:236,r:2.2},{x:670,y:226,r:2.6}
-      ],
-      lines:[[0,2,'tri'],[2,1,'tri'],[1,0,'tri'],[3,2],[2,4],[0,5],[0,6],[1,7],[7,8],[7,9],[7,10],
-             [11,12],[12,13],[12,14],[14,15],[15,16],[16,17],[17,18],[18,19],[19,20],[20,21],[21,22],[22,23],[23,24]],
-      labels:[{t:'夏季大三角',x:300,y:150,c:'#ffd166'},{t:'天蠍座',x:660,y:110,c:'#ff9f80'},{t:'天鷹座',x:368,y:262,c:'#cfe0ff'},{t:'天琴座',x:170,y:72,c:'#cfe0ff'},{t:'天鵝座',x:498,y:150,c:'#cfe0ff'}],
-      tips:['夏季大三角：織女星、牛郎星、天津四','天蠍座、天鷹座：夏天容易看到','天蠍座的心宿二是紅色的亮星']
-    },
-    winter:{
-      stars:[
-        {n:'參宿四',x:330,y:80,r:4.8,c:'#ffae6b'},{x:430,y:92,r:3.2},{x:362,y:165,r:2.8},{x:384,y:158,r:2.8},{x:406,y:151,r:2.8},
-        {x:342,y:238,r:3},{n:'參宿七',x:445,y:232,r:4.6,c:'#cfe3ff'},{x:382,y:58,r:2},
-        {n:'天狼星',x:210,y:262,r:5.4,c:'#e8f4ff'},{n:'南河三',x:120,y:110,r:4,c:'#fffbe8'},
-        {n:'畢宿五',x:560,y:60,r:4,c:'#ffb36b'},{x:590,y:82,r:2},{x:608,y:70,r:2},{x:600,y:100,r:2}
-      ],
-      lines:[[0,1],[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[0,7],[1,7],[0,8,'tri'],[8,9,'tri'],[9,0,'tri'],[10,11],[11,12],[11,13]],
-      labels:[{t:'獵戶座',x:470,y:190,c:'#ffd166'},{t:'冬季大三角',x:200,y:150,c:'#9fd3ff'},{t:'腰帶三顆星',x:300,y:150,c:'#cfe0ff'},{t:'金牛座',x:640,y:120,c:'#cfe0ff'}],
-      tips:['獵戶座：冬天最好認，腰帶三顆星排成一排','夏天晚上看不到獵戶座','不同季節，看到的星座不一樣']
-    }
-  };
-  let sky='summer', lines=true;
-  function drawSky(){
-    const D=SKY[sky], g=$('seasonSky');g.innerHTML='';
-    if(lines){
-      D.lines.forEach(([a,b,tri])=>{const A=D.stars[a],B=D.stars[b];
-        el('line',{x1:A.x,y1:A.y,x2:B.x,y2:B.y,stroke:tri?'#ffd166':'#8fb3ff','stroke-width':tri?2:1.6,'stroke-dasharray':tri?'7 5':'',opacity:.8},g);});
-      D.labels.forEach(l=>{const t=el('text',{x:l.x,y:l.y,'font-size':16,fill:l.c,'font-weight':700,'text-anchor':'middle'},g);t.textContent=l.t;});
-    }
-    D.stars.forEach(s=>{
-      if(s.n)el('circle',{cx:s.x,cy:s.y,r:s.r*2.6,fill:s.c||'#fff',opacity:.15},g);
-      el('circle',{cx:s.x,cy:s.y,r:s.r,fill:s.c||'#fff'},g);
-      if(s.n){const t=el('text',{x:s.x+9,y:s.y-8,'font-size':15,fill:'#fff'},g);t.textContent=s.n;}
-    });
-    $('skyTips').innerHTML=D.tips.map((x,i)=>'<span class="chip'+(i===2?' blue':'')+'">'+x+'</span>').join('');
-  }
-  document.querySelectorAll('[data-sky]').forEach(b=>b.addEventListener('click',()=>{
-    sky=b.dataset.sky;document.querySelectorAll('[data-sky]').forEach(x=>x.classList.toggle('on',x===b));drawSky();
-  }));
-  $('lineBtn').addEventListener('click',e=>{lines=!lines;e.target.textContent=lines?'隱藏連線':'畫出連線';drawSky();});
-  drawSky();
-
   makeQuiz('quiz4',[
-    {q:'北極星位在小熊座，是天上最大、最亮的星星。',o:TF,a:1,why:'北極星在小熊座，但它不是最亮的星。',hint:'看看下面的提醒卡。'},
-    {q:'星星會怎麼轉動？',o:['繞北極星順時針轉','繞北極星逆時針轉','完全不會動'],a:1,why:'面向北方，星星繞著北極星逆時針轉。',hint:'按「播放」，看北斗七星往哪邊轉。'},
+    {q:'北極星位在小熊座，是天上最大、最亮的星星。',o:TF,a:1,why:'北極星在小熊座的尾巴，但它不是最亮的星（最亮的恆星是天狼星）。',hint:'看看上面的提醒卡。'},
+    {q:'面向北方，星星會怎麼轉動？',o:['繞北極星順時針轉','繞北極星逆時針轉','完全不會動'],a:1,why:'面向北方，星星繞著北極星逆時針轉。',hint:'按「播放」，看北斗七星往哪邊轉。'},
+    {q:'人們常常利用北極星，來找仙后座的位置。',o:TF,a:1,why:'反過來才對：用仙后座、北斗七星來「找北極星」。',hint:'按「怎麼找北極星？」看看虛線從哪裡畫到哪裡。'},
     {q:'下面哪一個「不會」隨季節有規律地改變？',o:['日出日落的方位','太陽的高度角','北極星的亮度','四季星空'],a:2,why:'北極星的亮度不會隨季節改變。',hint:'哪一個跟太陽、季節都沒關係？'},
-    {q:'夏季大三角是牛郎星、織女星和哪一顆星？',o:['天津四','參宿四','北極星'],a:0,why:'牛郎星、織女星、天津四。',hint:'切到「夏季星空」看黃色三角形。'},
-    {q:'描述星星之間的距離，最適合用哪個單位？',o:['公里','光年','毫米','奈米'],a:1,why:'星星太遠了，要用光年。',hint:'看看「星星有多遠？」小卡。'}
+    {q:'古人把較亮的相鄰星星用假想的線連起來，組成圖案並命名，叫做什麼？',o:['星系','星座','星雲'],a:1,why:'這就是星座。',hint:'北斗七星屬於大熊「座」。'}
   ]);
 })();
+
+
+/* =========================================================
+   共用資料：重點整理、陷阱、考前一分鐘、題庫
+   ========================================================= */
+const SUMMARY={
+  s1:['<b>方位</b>：東、西、南、北，加上東北、東南、西南、西北。',
+      '<b>高度角</b>：太陽、物體頂端到影子末端的連線，和<b>地面</b>的夾角。',
+      '<b>影子在太陽的相反方向</b>：太陽在東南方，影子在西北方。',
+      '高度角<b>越大</b>（太陽越高），影子<b>越短</b>；高度角越小，影子越長。',
+      '太陽觀測器：放在有陽光、平坦的地方；吸管和地面垂直；先用指北針找方位；棉線拉到影子末端，量<b>棉線和地面</b>的夾角。<b>吸管長短不影響</b>高度角。'],
+  s2:['太陽每天<b>東升西落</b>；一天中高度角<b>由小變大</b>，中午最大，<b>再由大變小</b>。',
+      '上午太陽在東邊、下午在西邊；台灣的秋冬，上午在<b>東南</b>、下午在<b>西南</b>。',
+      '<b>夏至</b>：東偏北升起、西偏北落下，中午最高（嘉義幾乎在頭頂），晝長夜短。',
+      '<b>冬至</b>：東偏南升起、西偏南落下，中午最低（嘉義約 43°），晝短夜長。',
+      '<b>春分、秋分</b>：正東升起、正西落下，兩天的路線大致相同，中午約 66°。',
+      '同一時間，夏天到冬天高度角變小：6/21 上午 10 時 66°，到 12/1 只剩約 35°。'],
+  s3:['太陽是會發出光和熱的<b>恆星</b>，也是太陽系的<b>中心</b>，行星都繞著太陽轉。',
+      '離太陽由近到遠：<b>水、金、地、火、木、土、天、海</b>。',
+      '水星最小、最近；金星最熱（約 480℃）；地球有生命；火星是橘紅色。',
+      '木星<b>最大</b>、有彩色條紋；土星有<b>最大最亮的環</b>，是第二大。',
+      '天王星最冷、藍綠色；海王星最遠、藍色。'],
+  s4:['<b>星座</b>：古人把較亮的相鄰星星用假想線條連起來，組成圖案並命名。',
+      '北極星在<b>小熊座</b>的尾巴，在北方天空<b>幾乎不動</b>。',
+      '北極星<b>不是最亮</b>的星，亮度也<b>不會隨季節改變</b>。',
+      '用<b>北斗七星</b>（春夏）、<b>仙后座</b>（秋冬）找北極星，大約 5 倍距離。',
+      '面向北方，星星繞著北極星<b>逆時針</b>轉。'],
+  s5:['不同季節，同一時間、同一地點看到的星座<b>不一樣</b>：晚上我們背對太陽，太陽那一邊的星座看不到。',
+      '夏季：天蠍座、天琴座、天鷹座、天鵝座；<b>夏季大三角＝織女星、牛郎星、天津四</b>。',
+      '冬季：<b>獵戶座</b>（夏天晚上看不到）；冬季大三角＝參宿四、天狼星、南河三。',
+      '春季：獅子座、春季大三角；秋季：飛馬座、秋季四邊形。',
+      '星星之間的距離用<b>光年</b>，光年是<b>距離</b>的單位。'],
+  s6:['星座盤把<b>立體的天空用平面</b>表示。',
+      '使用：<b>日期對準時刻</b>；面向哪一方，就把那一方<b>轉到下面</b>，舉到頭上比對。',
+      '<b>高度角透明片</b>標示方位和高度角，要配合星座盤使用。',
+      '天文軟體、APP：模擬星空、看不同時間、和實際星空比對，<b>不需要高度角透明片</b>。']
+};
+const TRAPS=[
+  ['s1','太陽高度角越大，影子越長','高度角越大，影子越短'],
+  ['s1','高度角是吸管和棉線的夾角','是棉線和「地面」的夾角'],
+  ['s1','吸管越長，量到的高度角越大','吸管長短不影響高度角'],
+  ['s1','太陽在東南方，影子也在東南方','影子在相反方向：西北方'],
+  ['s2','中午是太陽高度角最小的時候','中午高度角最大'],
+  ['s2','一天中高度角由大變小、再變大','由小變大，再變小'],
+  ['s2','夏至日出日落偏南、冬至偏北','夏至偏北、冬至偏南'],
+  ['s2','春分太陽從東偏南升起','春分、秋分從正東升起、正西落下'],
+  ['s3','木星是第二大，有最大最亮的環','木星最大；土星有最大最亮的環'],
+  ['s3','火星是最熱的行星','金星最熱；火星是橘紅色'],
+  ['s3','太陽系以地球為中心','太陽系以太陽為中心'],
+  ['s3','行星可以發出光和熱','恆星（例如太陽）才會發光發熱'],
+  ['s4','北極星是天上最大、最亮的星','北極星不是最亮的星'],
+  ['s4','北極星的亮度會隨季節改變','北極星的亮度不會隨季節改變'],
+  ['s4','用北極星來找仙后座','用仙后座、北斗七星找北極星'],
+  ['s4','星星繞北極星順時針轉','面向北方是逆時針轉'],
+  ['s5','不同季節同一時間看到的星座都相同','不同季節看到的星座不一樣'],
+  ['s5','獵戶座是夏季的星座','獵戶座是冬季的星座'],
+  ['s5','光年是時間的單位','光年是距離的單位'],
+  ['s6','天文 APP 要用高度角透明片','星座盤才要配合高度角透明片']
+];
+const CHEAT=[
+  '行星順序：<b>水金地火木土天海</b>（離太陽由近到遠）',
+  '嘉義中午高度角：<b>夏至約 90°</b>（幾乎頭頂）、<b>春秋分約 66°</b>、<b>冬至約 43°</b>',
+  '日出方位：<b>夏至東偏北</b>、<b>春秋分正東</b>、<b>冬至東偏南</b>',
+  '影子和太陽<b>方向相反</b>；高度角越大<b>影子越短</b>',
+  '最大<b>木星</b>、最小最近<b>水星</b>、最熱<b>金星</b>、橘紅<b>火星</b>、環<b>土星</b>、最冷藍綠<b>天王星</b>、最遠藍<b>海王星</b>',
+  '夏季大三角：<b>織女星、牛郎星、天津四</b>；冬季代表：<b>獵戶座</b>',
+  '北極星：<b>小熊座</b>、北方、幾乎不動、<b>不是最亮</b>；星星<b>逆時針</b>繞著它轉',
+  '星星距離用<b>光年</b>；星座盤配<b>高度角透明片</b>，天文 APP 不用'
+];
+function trapHtml(t){return `<div class="trapline"><span class="x">${t[1]}</span><span>➜</span><span class="o">${t[2]}</span></div>`;}
+document.querySelectorAll('[data-sum]').forEach(c=>{
+  const k=c.dataset.sum;
+  c.innerHTML='<h3>🧠 重點整理</h3><ol>'+SUMMARY[k].map(x=>'<li>'+x+'</li>').join('')+'</ol>'+
+    '<h3 style="margin-top:10px">⚠️ 小心陷阱</h3>'+TRAPS.filter(t=>t[0]===k).map(trapHtml).join('');
+});
+$('cheat').innerHTML=CHEAT.map(x=>'<li>'+x+'</li>').join('');
+$('allTraps').innerHTML=TRAPS.map(trapHtml).join('');
+
+/* ---- 做一做題組（各區練習和模擬考共用） ---- */
+const CK_OBS=[
+  {t:'進行觀測時，觀測器要放在有陽光且平坦的地面上。',a:true},
+  {t:'進行觀測時，要注意吸管是否和地面垂直，並先用指北針測量方位。',a:true},
+  {t:'將棉線拉到影子末端，吸管和棉線間的夾角就是太陽的高度角。',a:false,ex:'高度角是棉線和「地面」的夾角。'},
+  {t:'在相同時間和地點，吸管的長度越長，量到的太陽高度角越大。',a:false,ex:'吸管變長，影子也跟著變長，角度不變。'},
+  {t:'在相同時間和地點，吸管長度不會影響測量結果。',a:true},
+  {t:'太陽的方位，就是影子所指的方向。',a:false,ex:'太陽在影子的「相反」方向。'},
+  {t:'觀測時可以直接用眼睛看太陽，確認太陽的位置。',a:false,ex:'不可以直視太陽，會傷害眼睛。'},
+  {t:'可以用量角器量出棉線和地面的夾角。',a:true}
+];
+const CK_TABLE=[
+  {t:'不同季節，白天的長短不一樣。',a:true,ex:'比較日出、日落時刻就知道。'},
+  {t:'夏至日出與日落的方位較偏南；冬至日出和日落的方位較偏北。',a:false,ex:'反了：夏至偏北、冬至偏南。'},
+  {t:'太陽在中午 12 時的高度角，從春分到夏至之間越來越大，以夏至時最大，幾乎在頭頂。',a:true},
+  {t:'太陽在中午 12 時的高度角，從夏至到冬至之間越來越小，以冬至時最小。',a:true},
+  {t:'夏至日出較早、日落較晚，晝長夜短；冬至日出較晚、日落較早，晝短夜長。',a:true},
+  {t:'同一天中，12 時的高度角比 9 時和 15 時都大。',a:true},
+  {t:'冬至 9 時太陽在東南方，15 時在西南方。',a:true},
+  {t:'一年四季，太陽都是從正東方升起。',a:false,ex:'只有春分、秋分從正東方升起。'},
+  {t:'冬至中午 12 時的高度角比春分大。',a:false,ex:'冬至 43°、春分 66°，冬至比較小。'}
+];
+const CK_POLARIS=[
+  {t:'北極星在北方天空幾乎固定不動。',a:true},
+  {t:'人們時常利用北極星來尋找仙后座的位置。',a:false,ex:'反了：用仙后座找北極星。'},
+  {t:'我們可以利用北斗七星找到北極星的位置。',a:true},
+  {t:'不同季節的北極星亮度也不同。',a:false,ex:'北極星的亮度不會隨季節改變。'},
+  {t:'星星都以北極星為中心順時針轉動，北極星是天空最亮的星星。',a:false,ex:'面向北方是逆時針轉；北極星也不是最亮的。'},
+  {t:'北極星位在小熊座的尾巴。',a:true},
+  {t:'對著北方天空長時間拍照，星星會以北極星為中心畫出一圈圈圓弧。',a:true},
+  {t:'北極星在南方的天空。',a:false,ex:'北極星在北方的天空。'}
+];
+const PL_CH=['甲.水星','乙.金星','丙.地球','丁.火星','戊.木星','己.土星','庚.天王星','辛.海王星'];
+const MT_PLANETS=[
+  {t:'目前人類所知唯一擁有生命的行星',a:2},{t:'體積最大，有不同顏色條紋的行星',a:4},
+  {t:'體積最小，且距離太陽最近的行星',a:0},{t:'距離太陽最遠的行星，表面為藍色',a:7},
+  {t:'最冷的行星，表面為藍綠色',a:6},{t:'最熱的行星，表面溫度約 480℃',a:1},
+  {t:'有最大、最亮的環，體積第二大',a:5},{t:'表面看起來是橘紅色的行星',a:3}
+];
+function makeMatch(boxId,pool,choices,n){
+  const box=$(boxId),inner=document.createElement('div'),row=document.createElement('div');row.className='btnrow';
+  box.append(inner,row);Prog.register(boxId,1);
+  function start(){
+    const items=shuffle(pool).slice(0,n),w=matchWidget(inner,items,choices);let done=false;
+    row.innerHTML='';const b=document.createElement('button');b.className='btn';b.textContent='對答案';
+    const res=document.createElement('span');res.className='result';
+    b.addEventListener('click',()=>{if(done){start();return;}done=true;const ok=w.grade();
+      res.textContent=`答對 ${ok} / ${n} 題`+(ok===n?' 🎉 全對！':'');if(ok===n)Prog.mark(boxId,0);b.textContent='🔄 換一組再練';});
+    row.append(b,res);
+  }
+  start();
+}
+
+/* =========================================================
+   天文小工具（嘉義，北緯 23.5 度）
+   ========================================================= */
+const PHI_R=rad(23.5);
+const MD=[31,28,31,30,31,30,31,31,30,31,30,31];
+function doyToMD(n){let m=0;while(n>MD[m]){n-=MD[m];m++;}return [m+1,n];}
+const fmtDoy=n=>{const [m,d]=doyToMD(n);return m+'月'+d+'日';};
+const fmtHr=h=>{h=((h%24)+24)%24;let H=Math.floor(h+1e-6),M=Math.round((h-H)*60);if(M===60){H=(H+1)%24;M=0;}return H+':'+String(M).padStart(2,'0');};
+const todayDoy=(()=>{const t=new Date(),s=new Date(t.getFullYear(),0,0);return Math.max(1,Math.min(365,Math.floor((t-s)/864e5)));})();
+const lstOf=(doy,hr)=>(((hr+24*(doy-265)/365.2422)%24)+24)%24;     // 地方恆星時（約略）
+function altaz(ra,dec,lst){
+  const H=rad((lst-ra)*15),d=rad(dec);
+  const alt=Math.asin(Math.sin(PHI_R)*Math.sin(d)+Math.cos(PHI_R)*Math.cos(d)*Math.cos(H));
+  const az=Math.atan2(-Math.cos(d)*Math.sin(H),Math.sin(d)*Math.cos(PHI_R)-Math.cos(d)*Math.sin(PHI_R)*Math.cos(H));
+  return [deg(alt),(deg(az)+360)%360];
+}
+function hz2eq(h,A){ // 高度角、方位角 ➜ 赤緯、時角
+  h=rad(h);A=rad(A);
+  const d=Math.asin(Math.sin(PHI_R)*Math.sin(h)+Math.cos(PHI_R)*Math.cos(h)*Math.cos(A));
+  const H=Math.atan2(-Math.cos(h)*Math.sin(A),Math.cos(PHI_R)*Math.sin(h)-Math.sin(PHI_R)*Math.cos(h)*Math.cos(A));
+  return [deg(d),deg(H)];
+}
+const seasonOf=doy=>{const m=doyToMD(doy)[0];return m>=3&&m<=5?'sp':m>=6&&m<=8?'su':m>=9&&m<=11?'au':'w';};
+const SEA={sp:{n:'春',c:'#43aa8b'},su:{n:'夏',c:'#f3722c'},au:{n:'秋',c:'#e0a526'},w:{n:'冬',c:'#4ea3d8'},n:{n:'北方',c:'#c9b8ff'}};
+
+/* ---- 星星資料：[赤經(時), 赤緯(度), 亮度(星等), 名字] ---- */
+const STARS={
+  Polaris:[2.53,89.26,2.0,'北極星'],Kochab:[14.85,74.16,2.1],Pherkad:[15.35,71.83,3.0],Yildun:[17.54,86.59,4.4],eUMi:[16.77,82.04,4.2],zUMi:[15.73,77.79,4.3],hUMi:[16.29,75.76,5.0],
+  Dubhe:[11.06,61.75,1.8],Merak:[11.03,56.38,2.4],Phecda:[11.90,53.69,2.4],Megrez:[12.26,57.03,3.3],Alioth:[12.90,55.96,1.8],Mizar:[13.40,54.93,2.2],Alkaid:[13.79,49.31,1.9],
+  Caph:[0.15,59.15,2.3],Schedar:[0.68,56.54,2.2],gCas:[0.95,60.72,2.2],Ruchbah:[1.43,60.24,2.7],Segin:[1.91,63.67,3.4],
+  Betelgeuse:[5.92,7.41,0.5,'參宿四'],Rigel:[5.24,-8.20,0.1,'參宿七'],Bellatrix:[5.42,6.35,1.6],Saiph:[5.80,-9.67,2.1],Mintaka:[5.53,-0.30,2.2],Alnilam:[5.60,-1.20,1.7],Alnitak:[5.68,-1.94,1.7],Meissa:[5.59,9.93,3.4],
+  Sirius:[6.75,-16.72,-1.46,'天狼星'],Mirzam:[6.38,-17.96,2.0],Adhara:[6.98,-28.97,1.5],Wezen:[7.14,-26.39,1.8],Aludra:[7.40,-29.30,2.4],
+  Procyon:[7.66,5.22,0.34,'南河三'],Gomeisa:[7.45,8.29,2.9],
+  Aldebaran:[4.60,16.51,0.85,'畢宿五'],Elnath:[5.44,28.61,1.65],zTau:[5.63,21.14,3.0],Pleiades:[3.79,24.1,1.6],
+  Castor:[7.58,31.89,1.6],Pollux:[7.76,28.03,1.1],Alhena:[6.63,16.40,1.9],Mebsuta:[6.73,25.13,3.0],Tejat:[6.38,22.51,2.9],Wasat:[7.34,21.98,3.5],
+  Regulus:[10.14,11.97,1.35,'軒轅十四'],Denebola:[11.82,14.57,2.1,'五帝座一'],Algieba:[10.33,19.84,2.0],Zosma:[11.24,20.52,2.6],Chertan:[11.24,15.43,3.3],RasElased:[9.76,23.77,3.0],Adhafera:[10.28,23.42,3.4],hLeo:[10.12,16.76,3.5],
+  Arcturus:[14.26,19.18,-0.05,'大角星'],Izar:[14.75,27.07,2.4],Seginus:[14.53,38.31,3.0],Nekkar:[15.03,40.39,3.5],dBoo:[15.26,33.31,3.5],Muphrid:[13.91,18.40,2.7],
+  Spica:[13.42,-11.16,1.0,'角宿一'],Porrima:[12.69,-1.45,2.7],dVir:[12.93,3.40,3.4],Vindemiatrix:[13.04,10.96,2.8],zVir:[13.58,-0.60,3.4],
+  Vega:[18.62,38.78,0.03,'織女星'],Sheliak:[18.83,33.36,3.5],Sulafat:[18.98,32.69,3.2],zLyr:[18.75,37.6,4.3],
+  Deneb:[20.69,45.28,1.25,'天津四'],Sadr:[20.37,40.26,2.2],Albireo:[19.51,27.96,3.1],Gienah:[20.77,33.97,2.5],dCyg:[19.75,45.13,2.9],
+  Altair:[19.85,8.87,0.77,'牛郎星'],Tarazed:[19.77,10.61,2.7],Alshain:[19.92,6.41,3.7],dAql:[19.42,3.11,3.4],zAql:[19.09,13.86,3.0],
+  Antares:[16.49,-26.43,1.0,'心宿二'],Dschubba:[16.01,-22.62,2.3],Acrab:[16.09,-19.81,2.6],piSco:[15.98,-26.11,2.9],sSco:[16.35,-25.59,2.9],tSco:[16.60,-28.22,2.8],
+  eSco:[16.84,-34.29,2.3],muSco:[16.86,-38.05,3.0],zSco:[16.90,-42.36,3.6],hSco:[17.20,-43.24,3.3],thSco:[17.62,-43.0,1.9],iSco:[17.79,-40.13,3.0],kSco:[17.71,-39.03,2.4],Shaula:[17.56,-37.10,1.6],
+  Markab:[23.08,15.21,2.5],Scheat:[23.06,28.08,2.4],Algenib:[0.22,15.18,2.8],Alpheratz:[0.14,29.09,2.1],Enif:[21.74,9.88,2.4],
+  dAnd:[0.66,30.86,3.3],Mirach:[1.16,35.62,2.1],Almach:[2.07,42.33,2.1],
+  Fomalhaut:[22.96,-29.62,1.2,'北落師門']
+};
+const CONS=[
+  {id:'uma',n:'北斗七星',s:'n',l:[['Dubhe','Merak'],['Merak','Phecda'],['Phecda','Megrez'],['Megrez','Dubhe'],['Megrez','Alioth'],['Alioth','Mizar'],['Mizar','Alkaid']]},
+  {id:'umi',n:'小熊座',s:'n',l:[['Polaris','Yildun'],['Yildun','eUMi'],['eUMi','zUMi'],['zUMi','hUMi'],['hUMi','Pherkad'],['Pherkad','Kochab'],['Kochab','zUMi']]},
+  {id:'cas',n:'仙后座',s:'n',l:[['Caph','Schedar'],['Schedar','gCas'],['gCas','Ruchbah'],['Ruchbah','Segin']]},
+  {id:'ori',n:'獵戶座',s:'w',l:[['Meissa','Betelgeuse'],['Meissa','Bellatrix'],['Betelgeuse','Alnitak'],['Bellatrix','Mintaka'],['Mintaka','Alnilam'],['Alnilam','Alnitak'],['Alnitak','Saiph'],['Mintaka','Rigel']]},
+  {id:'cma',n:'大犬座',s:'w',l:[['Sirius','Mirzam'],['Sirius','Wezen'],['Wezen','Adhara'],['Wezen','Aludra']]},
+  {id:'cmi',n:'小犬座',s:'w',l:[['Procyon','Gomeisa']]},
+  {id:'tau',n:'金牛座',s:'w',l:[['Aldebaran','Elnath'],['Aldebaran','zTau']],st:['Pleiades']},
+  {id:'gem',n:'雙子座',s:'w',l:[['Castor','Mebsuta'],['Mebsuta','Tejat'],['Pollux','Wasat'],['Wasat','Alhena'],['Castor','Pollux']]},
+  {id:'leo',n:'獅子座',s:'sp',l:[['Regulus','hLeo'],['hLeo','Algieba'],['Algieba','Adhafera'],['Adhafera','RasElased'],['Algieba','Zosma'],['Zosma','Denebola'],['Denebola','Chertan'],['Chertan','Regulus'],['Chertan','Zosma']]},
+  {id:'boo',n:'牧夫座',s:'sp',l:[['Arcturus','Izar'],['Izar','dBoo'],['dBoo','Nekkar'],['Nekkar','Seginus'],['Seginus','Arcturus'],['Arcturus','Muphrid']]},
+  {id:'vir',n:'室女座',s:'sp',l:[['Spica','Porrima'],['Porrima','dVir'],['dVir','Vindemiatrix'],['Spica','zVir'],['zVir','dVir']]},
+  {id:'lyr',n:'天琴座',s:'su',l:[['Vega','zLyr'],['zLyr','Sheliak'],['Sheliak','Sulafat'],['Sulafat','zLyr']]},
+  {id:'cyg',n:'天鵝座',s:'su',l:[['Deneb','Sadr'],['Sadr','Albireo'],['Gienah','Sadr'],['Sadr','dCyg']]},
+  {id:'aql',n:'天鷹座',s:'su',l:[['Altair','Tarazed'],['Altair','Alshain'],['Tarazed','zAql'],['Altair','dAql']]},
+  {id:'sco',n:'天蠍座',s:'su',l:[['Acrab','Dschubba'],['Dschubba','piSco'],['Dschubba','sSco'],['sSco','Antares'],['Antares','tSco'],['tSco','eSco'],['eSco','muSco'],['muSco','zSco'],['zSco','hSco'],['hSco','thSco'],['thSco','iSco'],['iSco','kSco'],['kSco','Shaula']]},
+  {id:'peg',n:'飛馬座',s:'au',l:[['Markab','Scheat'],['Scheat','Alpheratz'],['Alpheratz','Algenib'],['Algenib','Markab'],['Markab','Enif']]},
+  {id:'and',n:'仙女座',s:'au',l:[['Alpheratz','dAnd'],['dAnd','Mirach'],['Mirach','Almach']]},
+  {id:'psa',n:'南魚座',s:'au',l:[],st:['Fomalhaut']}
+];
+const ASTER=[
+  {n:'夏季大三角',s:'su',st:['Vega','Altair','Deneb']},
+  {n:'冬季大三角',s:'w',st:['Betelgeuse','Sirius','Procyon']},
+  {n:'春季大三角',s:'sp',st:['Arcturus','Spica','Denebola']},
+  {n:'秋季四邊形',s:'au',st:['Markab','Scheat','Alpheratz','Algenib']}
+];
+CONS.forEach(c=>{ // 星座中心（用單位向量平均）
+  const set=new Set(c.st||[]);c.l.forEach(([a,b])=>{set.add(a);set.add(b);});c.stars=[...set];
+  let x=0,y=0,z=0;c.stars.forEach(n=>{const [ra,dc]=STARS[n],A=rad(ra*15),D=rad(dc);x+=Math.cos(D)*Math.cos(A);y+=Math.cos(D)*Math.sin(A);z+=Math.sin(D);});
+  c.ra=((deg(Math.atan2(y,x))+360)%360)/15;c.dec=deg(Math.atan2(z,Math.hypot(x,y)));
+});
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const BG=[];for(let i=0;i<260;i++)BG.push([rnd()*24,deg(Math.asin(rnd()*2-1)),3.9+rnd()*1.7]);
+window.SKYDATA={STARS,CONS,SEA};
+const starR=m=>Math.max(0.9,3.7-0.75*m);
+
+/* =========================================================
+   0. 學習地圖
+   ========================================================= */
+const LANES=[
+  ['☀️ 白天的太陽',[['s1','① 方位與高度角','方位、影子、高度角、太陽觀測器'],['s2','② 太陽怎麼走','一天的變化、四季的變化、看紀錄表']]],
+  ['🪐 太陽系',[['s3','③ 八大行星','恆星與行星、順序、各自的特徵']]],
+  ['🌌 晚上的星空',[['s4','④ 北極星','星座、北極星、星星怎麼轉'],['s5','⑤ 四季星空','四季星座為什麼不同、光年'],['s6','⑥ 星座盤','立體天空變平面、天文 APP']]]
+];
+function examSummaryHtml(){
+  const ex=Prog.st.exam,w=Prog.st.wrong.length;
+  const best=ex.length?Math.max(...ex.filter(e=>e.full).map(e=>e.s),0):null;
+  let h='<h2>📝 模擬考紀錄</h2>';
+  h+=ex.length?`<p class="hook">最近一次：<b class="gold">${ex[ex.length-1].s}</b>${ex[ex.length-1].full?' 分':' %（錯題練習）'}（${ex[ex.length-1].d}）｜最高分：<b class="gold">${best??'-'}</b> 分｜已經做了 ${ex.length} 次</p>`:'<p class="hook">還沒做過模擬考。學完 ①～⑥ 之後來挑戰吧！</p>';
+  h+=`<div class="btnrow"><button class="btn" data-act="exam">開始一份新的模擬考</button>`+
+     (w?`<button class="btn ghost" data-act="wrong">練錯題本（${w} 題）</button>`:'')+
+     (ex.length||Object.keys(Prog.st.q).length?`<button class="btn ghost sm" data-act="reset">清除學習紀錄</button>`:'')+'</div>';
+  return h;
+}
+function renderHome(){
+  $('map').innerHTML=LANES.map(([t,ns])=>'<div class="lane"><h3>'+t+'</h3>'+ns.map(([id,n,d],i)=>{
+    const p=Prog.sec(id),pct=p.n?Math.round(p.ok/p.n*100):0;
+    return (i?'<div class="down">▼</div>':'')+`<button class="node" data-to="${id}">${n}<small>${d}</small><small>答對 ${p.ok} / ${p.n}${pct===100?' 🏅':''}</small><div class="bar"><i style="width:${pct}%"></i></div></button>`;
+  }).join('')+'</div>').join('');
+  $('homeExam').innerHTML=examSummaryHtml();
+  $('examIntro').innerHTML=examSummaryHtml();
+}
+onShow.s0=renderHome;onShow.s7=renderHome;
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-to],[data-act]');if(!t)return;
+  if(t.dataset.to){go(t.dataset.to);return;}
+  const a=t.dataset.act;
+  if(a==='exam'){go('s7');newExam(false);}
+  else if(a==='wrong'){go('s7');newExam(true);}
+  else if(a==='reset'){
+    if(t.dataset.sure){Prog.reset();renderHome();}
+    else{t.dataset.sure=1;t.textContent='再按一次確定清除';setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent='清除學習紀錄';}},3000);}
+  }
+});
+
+/* =========================================================
+   1+. 方位：影子在太陽的相反方向
+   ========================================================= */
+(function(){
+  const svg=$('dirSvg'),C=220,RS=150,RL=194;
+  const D8=['北','東北','東','東南','南','西南','西','西北'];
+  const P=(az,r)=>[C+r*Math.sin(rad(az)),C-r*Math.cos(rad(az))];
+  const name=az=>D8[Math.round((((az%360)+360)%360)/45)%8]+'方';
+  el('circle',{cx:C,cy:C,r:214,fill:'#eef7e4',stroke:'#b7d39b','stroke-width':2},svg);
+  el('circle',{cx:C,cy:C,r:RS,fill:'none',stroke:'#ffd166','stroke-width':2,'stroke-dasharray':'5 7'},svg);
+  for(let i=0;i<8;i++){const [x,y]=P(i*45,172);el('line',{x1:C,y1:C,x2:x,y2:y,stroke:'#cfe2bd','stroke-width':i%2?1:2},svg);}
+  const lbls=D8.map((t,i)=>{const [x,y]=P(i*45,RL);const tx=el('text',{x,y:y+7,'text-anchor':'middle','font-size':i%2?16:21,fill:i===4?'#c0392b':'#0b3a5b',class:'dirlbl'},svg);tx.textContent=t;return tx;});
+  const ray=el('line',{stroke:'#f4a261','stroke-width':2.5,'stroke-dasharray':'7 6'},svg);
+  const shadow=el('line',{x1:C,y1:C,stroke:'#33415c','stroke-width':12,'stroke-linecap':'round',opacity:.8},svg);
+  el('circle',{cx:C,cy:C,r:9,fill:'#7a5230'},svg);
+  const shT=el('text',{'font-size':14,fill:'#33415c','font-weight':700},svg);shT.textContent='影子';
+  const sunG=el('g',{style:'cursor:grab;touch-action:none'},svg);
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;el('line',{x1:22*Math.cos(a),y1:22*Math.sin(a),x2:29*Math.cos(a),y2:29*Math.sin(a),stroke:'#ffb703','stroke-width':3,'stroke-linecap':'round'},sunG);}
+  el('circle',{r:17,fill:'url(#sunG)'},sunG);
+  let az=135,game=null;
+  function draw(){
+    const [sx,sy]=P(az,RS);sunG.setAttribute('transform',`translate(${sx},${sy})`);
+    sunG.style.display=ray.style.display=game?'none':'';
+    const sh=game?game.sh:(az+180)%360,[hx,hy]=P(sh,100);
+    setA(shadow,{x2:hx,y2:hy});setA(ray,{x1:sx,y1:sy,x2:hx,y2:hy});
+    const [tx,ty]=P(sh+22,70);setA(shT,{x:tx-14,y:ty+5});
+    if(!game){$('dirSun').textContent=name(az);$('dirShadow').textContent=name(sh);}
+  }
+  let drag=false;
+  const pt=ev=>{const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());};
+  sunG.addEventListener('pointerdown',e=>{drag=true;e.preventDefault();});
+  window.addEventListener('pointerup',()=>drag=false);
+  svg.addEventListener('pointermove',e=>{
+    if(!drag)return;const p=pt(e);
+    az=(deg(Math.atan2(p.x-C,-(p.y-C)))+360)%360;const s=Math.round(az/45)*45;if(Math.abs(s-az)<7)az=s%360;draw();
+  });
+  $('dirGame').addEventListener('click',()=>{
+    const k=Math.random()*8|0;game={sh:k*45,ans:(k+4)%8};
+    $('dirMsg').textContent=`影子指向「${D8[k]}方」，太陽在哪一方？點外圈的字！`;
+    $('dirSun').textContent='？';$('dirShadow').textContent=D8[k]+'方';draw();
+  });
+  lbls.forEach((t,i)=>t.addEventListener('click',()=>{
+    if(!game){az=i*45;draw();return;}
+    if(i===game.ans){$('dirMsg').textContent=`👍 對！太陽在${D8[i]}方，和影子相反。再按「考考我」換一題。`;az=i*45;game=null;draw();}
+    else $('dirMsg').textContent=`再想想：影子在${D8[(game.ans+4)%8]}方，太陽要在「相反」的那一邊。`;
+  }));
+  draw();
+  makeCheck('check1',CK_OBS,6);
+})();
+
+/* =========================================================
+   2+. 一整年的變化
+   ========================================================= */
+(function(){
+  const svg=$('yearSvg'),X0=62,X1=700,PHI=23.5;
+  const xOf=n=>X0+(n-1)/364*(X1-X0), yA=a=>210-a/90*180, yL=h=>360-(h-10)/4*100;
+  const decl=n=>-23.44*Math.cos(2*Math.PI*(n+10)/365);
+  function alt(n,t){const d=rad(decl(n)),H=rad((t-12)*15),f=rad(PHI);return deg(Math.asin(Math.sin(f)*Math.sin(d)+Math.cos(f)*Math.cos(d)*Math.cos(H)));}
+  function dayLen(n){const d=rad(decl(n)),f=rad(PHI),h0=rad(-0.833);return 2*deg(Math.acos((Math.sin(h0)-Math.sin(f)*Math.sin(d))/(Math.cos(f)*Math.cos(d))))/15;}
+  function riseOff(n){return 90-deg(Math.acos(Math.sin(rad(decl(n)))/Math.cos(rad(PHI))));}
+  el('rect',{width:720,height:380,rx:16,fill:'#f7fbff'},svg);
+  [0,30,60,90].forEach(a=>{el('line',{x1:X0,x2:X1,y1:yA(a),y2:yA(a),stroke:'#dbe6ef'},svg);const t=el('text',{x:X0-8,y:yA(a)+5,'text-anchor':'end','font-size':13,fill:'#6a7990'},svg);t.textContent=a+'°';});
+  [10,11,12,13,14].forEach(h=>{el('line',{x1:X0,x2:X1,y1:yL(h),y2:yL(h),stroke:'#e6edf3'},svg);const t=el('text',{x:X0-8,y:yL(h)+5,'text-anchor':'end','font-size':12,fill:'#6a7990'},svg);t.textContent=h+'時';});
+  const tA=el('text',{x:X0+4,y:22,'font-size':14,fill:'#22314a','font-weight':700},svg);tA.textContent='太陽高度角';
+  const tL=el('text',{x:X0+4,y:252,'font-size':14,fill:'#22314a','font-weight':700},svg);tL.textContent='白天有多長';
+  let acc=1;MD.forEach((m,i)=>{el('line',{x1:xOf(acc),x2:xOf(acc),y1:30,y2:360,stroke:'#eef2f6'},svg);
+    const t=el('text',{x:xOf(acc+m/2),y:376,'text-anchor':'middle','font-size':12,fill:'#6a7990'},svg);t.textContent=(i+1)+'月';acc+=m;});
+  [[80,'春分','#43aa8b'],[172,'夏至','#f3722c'],[266,'秋分','#43aa8b'],[356,'冬至','#277da1']].forEach(([n,t,c])=>{
+    el('line',{x1:xOf(n),x2:xOf(n),y1:30,y2:360,stroke:c,'stroke-dasharray':'4 4',opacity:.7},svg);
+    const tx=el('text',{x:xOf(n),y:44,'text-anchor':'middle','font-size':13,fill:c,'font-weight':700},svg);tx.textContent=t;});
+  const line=(f,y,attrs)=>{let d='';for(let n=1;n<=365;n+=2)d+=(n===1?'M':'L')+xOf(n).toFixed(1)+' '+y(f(n)).toFixed(1)+' ';return el('path',Object.assign({d,fill:'none','stroke-width':3},attrs),svg);};
+  line(n=>alt(n,12),yA,{stroke:'#fb8500'});
+  line(n=>alt(n,10),yA,{stroke:'#2196c4','stroke-dasharray':'7 5'});
+  line(dayLen,yL,{stroke:'#e9a400'});
+  const lg=el('g',{'font-size':13,'font-weight':700},svg);
+  el('line',{x1:540,x2:566,y1:64,y2:64,stroke:'#fb8500','stroke-width':3},lg);let t=el('text',{x:572,y:69,fill:'#fb8500'},lg);t.textContent='中午 12 時';
+  el('line',{x1:540,x2:566,y1:84,y2:84,stroke:'#2196c4','stroke-width':3,'stroke-dasharray':'7 5'},lg);t=el('text',{x:572,y:89,fill:'#2196c4'},lg);t.textContent='上午 10 時';
+  const cur=el('line',{y1:30,y2:360,stroke:'#0b3a5b','stroke-width':2},svg);
+  const d1=el('circle',{r:6,fill:'#fb8500',stroke:'#fff','stroke-width':2},svg),d2=el('circle',{r:6,fill:'#2196c4',stroke:'#fff','stroke-width':2},svg),d3=el('circle',{r:6,fill:'#e9a400',stroke:'#fff','stroke-width':2},svg);
+  const sl=$('doy2');
+  function draw(){
+    const n=+sl.value,x=xOf(n),a12=alt(n,12),a10=alt(n,10),L=dayLen(n),off=riseOff(n);
+    setA(cur,{x1:x,x2:x});setA(d1,{cx:x,cy:yA(a12)});setA(d2,{cx:x,cy:yA(a10)});setA(d3,{cx:x,cy:yL(L)});
+    $('yDate').textContent=fmtDoy(n);$('yNoon').textContent=Math.round(a12)+'°';$('y10').textContent=Math.round(a10)+'°';
+    const hh=Math.floor(L),mm=Math.round((L-hh)*60);$('yLen').textContent=hh+' 時 '+mm+' 分';
+    $('yRise').textContent=Math.abs(off)<1.5?'正東':(off>0?'東偏北 ':'東偏南 ')+Math.round(Math.abs(off))+'°';
+    document.querySelectorAll('#yearBtns .pill').forEach(b=>b.classList.toggle('on',+b.dataset.doy===n));
+  }
+  sl.addEventListener('input',draw);
+  document.querySelectorAll('#yearBtns .pill').forEach(b=>b.addEventListener('click',()=>{sl.value=b.dataset.doy;draw();}));
+  draw();
+  makeCheck('check2',CK_TABLE,6);
+})();
+
+/* =========================================================
+   3+. 恆星、行星、衛星；行星配對
+   ========================================================= */
+(function(){
+  const K=['恆星','行星','衛星'];
+  makeQuiz('sortQ',[
+    {q:'太陽',o:K,a:0,why:'太陽自己會發出光和熱，是恆星。',hint:'它自己會發光嗎？'},
+    {q:'地球',o:K,a:1,why:'地球繞著太陽轉，是行星。',hint:'地球繞著誰轉？'},
+    {q:'月球',o:K,a:2,why:'月球繞著地球轉，是衛星；月光其實是反射太陽光。',hint:'月球繞著誰轉？'},
+    {q:'北極星',o:K,a:0,why:'北極星和太陽一樣，是自己會發光的恆星，只是離我們很遠。',hint:'晚上看到的星星，大多是哪一種？'},
+    {q:'火星',o:K,a:1,why:'火星繞太陽轉，看起來橘紅色，但它自己不會發光。',hint:'火星在「水金地火」裡面。'},
+    {q:'織女星',o:K,a:0,why:'織女星是夏季大三角的一顆恆星。',hint:'它是一顆「星」，自己會發光。'}
+  ],'🔎 它是哪一種？');
+  makeMatch('match3',MT_PLANETS,PL_CH,5);
+})();
+
+/* =========================================================
+   5. 四季星空：地球繞太陽、全天星空圖、光年
+   ========================================================= */
+(function(){
+  const sl=$('doy5'),hs=$('hr5');
+  let doy=+sl.value,hr=21,lines=true,names=true,use2d=false;
+  const SEASONAL=CONS.filter(c=>c.s!=='n');
+  const angDiff=(a,b)=>{let d=((a-b)%24+24)%24;return d>12?24-d:d;}; // 赤經差（時）
+  // ---- 全天星空圖 ----
+  const g=$('allskyG'),C=280,R=246;
+  const proj=(alt,az)=>{const r=(90-alt)/90*R;return [C-r*Math.sin(rad(az)),C-r*Math.cos(rad(az))];};
+  const TIPS={
+    su:['夏季大三角：織女星、牛郎星、天津四','天蠍座在南方低空，心宿二是紅色的亮星','獵戶座夏天晚上看不到'],
+    w:['獵戶座：腰帶三顆星排成一排，最好認','冬季大三角：參宿四、天狼星、南河三','天蠍座冬天晚上看不到'],
+    sp:['獅子座：頭部像反寫的問號','春季大三角：大角星、角宿一、五帝座一','北斗七星高掛北方，用它找北極星'],
+    au:['飛馬座：四顆星圍成「秋季四邊形」','仙后座是 W 形，秋冬用它找北極星','傍晚西邊還看得到夏季大三角']
+  };
+  function drawSky(){
+    g.innerHTML='';
+    const lst=lstOf(doy,hr),cur=seasonOf(doy);
+    el('circle',{cx:C,cy:C,r:R,fill:'url(#skyDisc)',stroke:'#4a6aa8','stroke-width':2},g);
+    [30,60].forEach(a=>{el('circle',{cx:C,cy:C,r:(90-a)/90*R,fill:'none',stroke:'#34508a','stroke-dasharray':'3 6'},g);
+      const t=el('text',{x:C+4,y:C-(90-a)/90*R-4,'font-size':11,fill:'#5d79b0'},g);t.textContent='高度角 '+a+'°';});
+    el('circle',{cx:C,cy:C,r:2.5,fill:'#5d79b0'},g);
+    const zt=el('text',{x:C+6,y:C+14,'font-size':11,fill:'#5d79b0'},g);zt.textContent='頭頂';
+    [['北',0],['東',90],['南',180],['西',270]].forEach(([t,a])=>{const [x,y]=proj(-11,a);const tx=el('text',{x,y:y+7,'text-anchor':'middle','font-size':20,'font-weight':700,fill:t==='南'?'#c0392b':'#0b3a5b'},g);tx.textContent=t;});
+    BG.forEach(([ra,dc,m])=>{const [a,z]=altaz(ra,dc,lst);if(a<0)return;const [x,y]=proj(a,z);el('circle',{cx:x,cy:y,r:.8,fill:'#fff',opacity:.45},g);});
+    ASTER.forEach(A=>{
+      const P=A.st.map(n=>altaz(STARS[n][0],STARS[n][1],lst));if(P.some(p=>p[0]<3))return;
+      const pts=P.map(p=>proj(p[0],p[1]));const on=A.s===cur;
+      el('polygon',{points:pts.map(p=>p.join(',')).join(' '),fill:on?'rgba(255,209,102,.08)':'none',stroke:'#ffd166','stroke-width':on?2.2:1.2,'stroke-dasharray':'7 5',opacity:on?.95:.45},g);
+      if(names&&on){const xs=pts.map(p=>p[0]),i=xs.indexOf(Math.min(...xs));const t=el('text',{x:pts[i][0]-10,y:pts[i][1]+5,'text-anchor':'end','font-size':14,fill:'#ffd166','font-weight':700},g);t.textContent=A.n;}
+    });
+    CONS.forEach(c=>{
+      const on=c.s===cur||c.s==='n',col=SEA[c.s].c;
+      if(lines)c.l.forEach(([a,b])=>{const A=altaz(STARS[a][0],STARS[a][1],lst),B=altaz(STARS[b][0],STARS[b][1],lst);if(A[0]<0||B[0]<0)return;
+        const p=proj(A[0],A[1]),q=proj(B[0],B[1]);el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:col,'stroke-width':on?1.8:1.1,opacity:on?.85:.4},g);});
+      c.stars.forEach(n=>{const s=STARS[n],A=altaz(s[0],s[1],lst);if(A[0]<0)return;const [x,y]=proj(A[0],A[1]);
+        if(s[3]&&s[2]<1.4)el('circle',{cx:x,cy:y,r:starR(s[2])*2.4,fill:'#fff',opacity:.13},g);
+        el('circle',{cx:x,cy:y,r:starR(s[2]),fill:n==='Antares'||n==='Betelgeuse'?'#ffb08a':'#fff'},g);
+        if(names&&s[3]&&(on||s[2]<0.6)){const t=el('text',{x:x+6,y:y-6,'font-size':12,fill:'#e6eeff'},g);t.textContent=s[3];}});
+      const [ca,cz]=altaz(c.ra,c.dec,lst);
+      if(names&&ca>2){const [x,y]=proj(ca,cz);const t=el('text',{x,y:y+18,'text-anchor':'middle','font-size':on?15:12,'font-weight':on?700:400,fill:col,opacity:on?1:.6},g);t.textContent=c.n;}
+    });
+    $('skyTips').innerHTML=`<span class="chip blue">${fmtDoy(doy)} ${fmtHr(hr)}：${SEA[cur].n}季的星空</span>`+TIPS[cur].map(x=>'<span class="chip">'+x+'</span>').join('');
+  }
+  // ---- 2D 備用：從上面看地球繞太陽 ----
+  function drawOrbit2D(){
+    const s=$('orbit2d');s.innerHTML='';const C2=280,RE=110,RC=225;
+    el('rect',{width:560,height:560,rx:20,fill:'#050b1f'},s);
+    const P=(a,r)=>[C2+r*Math.cos(rad(a)),C2-r*Math.sin(rad(a))];
+    const th=lstOf(doy,0)*15,[ex,ey]=P(th,RE);
+    const [w1x,w1y]=P(th-75,0),a0=th-80,a1=th+80,R2=200;
+    const p0=[ex+R2*Math.cos(rad(a0)),ey-R2*Math.sin(rad(a0))],p1=[ex+R2*Math.cos(rad(a1)),ey-R2*Math.sin(rad(a1))];
+    el('path',{d:`M${ex} ${ey} L${p0[0]} ${p0[1]} A${R2} ${R2} 0 0 0 ${p1[0]} ${p1[1]} Z`,fill:'rgba(120,160,255,.16)'},s);
+    el('circle',{cx:C2,cy:C2,r:RE,fill:'none',stroke:'#3a5078','stroke-dasharray':'4 6'},s);
+    el('circle',{cx:C2,cy:C2,r:22,fill:'url(#bigSun)'},s);
+    el('circle',{cx:ex,cy:ey,r:11,fill:'url(#earthG)'},s);
+    const et=el('text',{x:ex,y:ey+28,'text-anchor':'middle','font-size':13,fill:'#cfe0ff'},s);et.textContent='地球';
+    SEASONAL.forEach(c=>{const [x,y]=P(c.ra*15,RC);const vis=angDiff(c.ra,th/15)<6;
+      const t=el('text',{x,y,'text-anchor':'middle','font-size':vis?15:12,'font-weight':vis?700:400,fill:SEA[c.s].c,opacity:vis?1:.3},s);t.textContent=c.n;});
+  }
+  window.useOrbit2D=function(){if(window.orbitApi)return;use2d=true;$('orbit3d').style.display='none';$('orbit2d').style.display='';drawOrbit2D();};
+  setTimeout(()=>{if(!window.orbitApi)window.useOrbit2D();},12000);
+  function update(){
+    $('o5Date').textContent=fmtDoy(doy);
+    const lst21=lstOf(doy,21),sunRa=lstOf(doy,12);
+    const see=SEASONAL.map(c=>[c,altaz(c.ra,c.dec,lst21)[0]]).filter(x=>x[1]>20).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0].n);
+    const hide=SEASONAL.filter(c=>angDiff(c.ra,sunRa)<3).map(c=>c.n).slice(0,4);
+    $('o5See').textContent=see.join('、')||'-';$('o5Hide').textContent=hide.join('、')||'-';
+    document.querySelectorAll('[data-doyset]').forEach(b=>b.classList.toggle('on',seasonOf(+b.dataset.doyset)===seasonOf(doy)));
+    if(window.orbitApi)window.orbitApi.update(doy);
+    if(use2d)drawOrbit2D();
+    drawSky();
+  }
+  window.skyDoy=()=>doy;
+  sl.addEventListener('input',()=>{stop();doy=+sl.value;update();});
+  hs.addEventListener('input',()=>{hr=+hs.value;$('hr5Out').textContent=fmtHr(hr);drawSky();});
+  document.querySelectorAll('[data-doyset]').forEach(b=>b.addEventListener('click',()=>{stop();doy=+b.dataset.doyset;sl.value=doy;update();}));
+  $('skyLines').addEventListener('click',e=>{lines=!lines;e.target.classList.toggle('on',lines);drawSky();});
+  $('skyNames').addEventListener('click',e=>{names=!names;e.target.classList.toggle('on',names);drawSky();});
+  let timer=null;
+  function stop(){if(timer){clearInterval(timer);timer=null;$('yearPlay').textContent='▶ 轉一年';}}
+  $('yearPlay').addEventListener('click',()=>{
+    if(timer){stop();return;}
+    $('yearPlay').textContent='⏸ 暫停';
+    timer=setInterval(()=>{doy=doy%365+1;sl.value=doy;update();},70);
+  });
+  update();
+  // ---- 光年 ----
+  const LY=[['月球',1.3,'光走約 1.3 秒'],['太陽',499,'光走約 8 分鐘'],['海王星',14800,'光走約 4 小時'],['天狼星',2.7e8,'約 8.6 光年'],['織女星',7.9e8,'約 25 光年'],['北極星',1.37e10,'約 430 光年']];
+  $('lyBox').innerHTML=LY.map(([n,s,t])=>`<b>${n}</b><div><div class="lbar" style="width:${Math.round((Math.log10(s)+1)/11.2*72)}%"><span>${t}</span></div></div>`).join('');
+  makeQuiz('quiz5',[
+    {q:'不同季節的夜晚，在同一時間、同一地點觀星，看到的星星和星座都相同。',o:TF,a:1,why:'不同季節看到的星座不一樣。',hint:'在上面的 3D 圖按「轉一年」看看。'},
+    {q:'夏季大三角是牛郎星、織女星和哪一顆星？',o:['天津四','參宿四','北極星'],a:0,why:'牛郎星、織女星、天津四。',hint:'按「夏 8月」，看黃色虛線三角形。'},
+    {q:'為什麼冬天晚上看不到天蠍座？',o:['天蠍座消失了','天蠍座和太陽在同一邊，被陽光蓋住了','天蠍座被雲擋住了'],a:1,why:'冬天時天蠍座在太陽那一邊，它在天上的時候是白天，被陽光蓋住。',hint:'按「冬 1月」，看 3D 圖中天蠍座在哪一邊。'},
+    {q:'獵戶座最容易在哪個季節的晚上看到？',o:['春','夏','秋','冬'],a:3,why:'獵戶座是冬季星座，腰帶三顆星很好認。',hint:'看看「季節」表。'},
+    {q:'描述星星之間的距離，最適合用哪個單位？',o:['公里','光年','毫米','奈米'],a:1,why:'星星太遠了，要用光年。',hint:'看看「星星有多遠？」。'},
+    {q:'光年是時間的單位。',o:TF,a:1,why:'光年是距離的單位：光走一年的距離。',hint:'「光走一年」是走了多「遠」？'}
+  ]);
+})();
+
+/* =========================================================
+   6. 星座盤
+   ========================================================= */
+(function(){
+  const svg=$('plani'),C=300,k=1.25,RIN=rOf(-72),RC=232;
+  function rOf(dec){return (90-dec)*1.25;}
+  const pXY=(r,psi)=>[C+r*Math.sin(rad(psi)),C+r*Math.cos(rad(psi))];
+  const raPsi=ra=>-ra*15;                     // 星盤上（尚未轉動）的角度
+  const dateRa=n=>24*(n-265)/365.2422;
+  let doy=todayDoy,hr=21,face='S',sheet=true;
+  $('pDoy').value=doy;
+  const root=el('g',{},svg),disk=el('g',{},root);
+  // ---- 星盤（會轉） ----
+  el('circle',{cx:C,cy:C,r:268,fill:'#f6e7b8',stroke:'#b89b55','stroke-width':2},disk);
+  el('circle',{cx:C,cy:C,r:RIN,fill:'#0d1d44'},disk);
+  [60,30,0,-30,-60].forEach(d=>el('circle',{cx:C,cy:C,r:rOf(d),fill:'none',stroke:'#22386a','stroke-width':1},disk));
+  for(let h=0;h<24;h+=2){const [x,y]=pXY(RIN,raPsi(h));el('line',{x1:C,y1:C,x2:x,y2:y,stroke:'#1b2f5c','stroke-width':1},disk);}
+  BG.forEach(([ra,dc,m])=>{if(dc<-72)return;const [x,y]=pXY(rOf(dc),raPsi(ra));el('circle',{cx:x,cy:y,r:.75,fill:'#fff',opacity:.4},disk);});
+  CONS.forEach(c=>{
+    const col=SEA[c.s].c;
+    c.l.forEach(([a,b])=>{const A=pXY(rOf(STARS[a][1]),raPsi(STARS[a][0])),B=pXY(rOf(STARS[b][1]),raPsi(STARS[b][0]));
+      el('line',{x1:A[0],y1:A[1],x2:B[0],y2:B[1],stroke:col,'stroke-width':1.3,opacity:.8},disk);});
+    c.stars.forEach(n=>{const s=STARS[n],[x,y]=pXY(rOf(s[1]),raPsi(s[0]));el('circle',{cx:x,cy:y,r:starR(s[2])*.9,fill:'#fff'},disk);});
+    const [x,y]=pXY(rOf(c.dec)+(c.id==='umi'?0:16),raPsi(c.ra));
+    const t=el('text',{x,y:y+4,'text-anchor':'middle','font-size':12,fill:col,'font-weight':700},disk);t.textContent=c.n;
+  });
+  const pt0=pXY(0,0);const pl=el('text',{x:pt0[0]+5,y:pt0[1]-5,'font-size':11,fill:'#fff'},disk);pl.textContent='北極星';
+  // 日期刻度
+  let acc=0;
+  for(let m=0;m<12;m++){
+    for(let d=1;d<=MD[m];d++){const n=acc+d,ps=raPsi(dateRa(n));const big=d===1,mid=d%5===0;
+      if(!(big||mid))continue;const [x1,y1]=pXY(RC+2,ps),[x2,y2]=pXY(RC+(big?20:9),ps);el('line',{x1,y1,x2,y2,stroke:'#7a5f22','stroke-width':big?2:1},disk);}
+    const [x,y]=pXY(254,raPsi(dateRa(acc+15)));const t=el('text',{x,y:y+5,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#5b4511'},disk);t.textContent=(m+1)+'月';
+    acc+=MD[m];
+  }
+  const mark=el('path',{fill:'#e63946'},disk);
+  // ---- 蓋子（不動） ----
+  const cover=el('g',{},root);
+  const hz=[];for(let A=0;A<360;A+=3){const [d,H]=hz2eq(0,A);hz.push(pXY(rOf(d),H));}
+  const hzPath='M'+hz.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+' Z';
+  el('path',{d:`M${C-RC} ${C} A${RC} ${RC} 0 1 0 ${C+RC} ${C} A${RC} ${RC} 0 1 0 ${C-RC} ${C} Z `+hzPath,'fill-rule':'evenodd',fill:'#245079',stroke:'#173a5c','stroke-width':2},cover);
+  el('path',{d:hzPath,fill:'none',stroke:'#9fd3ff','stroke-width':2},cover);
+  for(let h=0;h<24;h++){const ps=((h+12)%24-12)*15,[x,y]=pXY(RC-14,ps),night=h>=18||h<=6;
+    const [x1,y1]=pXY(RC-2,ps),[x2,y2]=pXY(RC-6,ps);el('line',{x1,y1,x2,y2,stroke:'#cfe3f2','stroke-width':1.5},cover);
+    const t=el('text',{x,y:y+4,'text-anchor':'middle','font-size':night?12:10,fill:night?'#fff':'#8fb0cc','font-weight':night?700:400},cover);t.textContent=h;}
+  const cap=el('text',{'font-size':12,fill:'#cfe3f2','text-anchor':'middle'},cover);
+  {const [x,y]=pXY(RC-30,180);setA(cap,{x,y:y+4});cap.textContent='時刻（蓋子上，不會動）';}
+  [['北',0],['東北',45],['東',90],['東南',135],['南',180],['西南',225],['西',270],['西北',315]].forEach(([t,A])=>{
+    const [d,H]=hz2eq(7,A),[x,y]=pXY(rOf(d),H);const tx=el('text',{x,y:y+6,'text-anchor':'middle','font-size':t.length>1?12:18,'font-weight':700,fill:t==='南'?'#ffb3a7':'#ffe08a'},cover);tx.textContent=t;});
+  // 高度角透明片
+  const sh=el('g',{},cover);
+  [30,60].forEach(h=>{const pts=[];for(let A=0;A<=360;A+=4){const [d,H]=hz2eq(h,A);pts.push(pXY(rOf(d),H));}
+    el('path',{d:'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L'),fill:'none',stroke:'#7fffd4','stroke-width':1.4,'stroke-dasharray':'5 4'},sh);
+    const [d,H]=hz2eq(h,180),[x,y]=pXY(rOf(d),H);const t=el('text',{x:x+4,y:y-4,'font-size':12,fill:'#7fffd4','font-weight':700},sh);t.textContent=h+'°';});
+  [0,90,180,270].forEach(A=>{const pts=[];for(let h=0;h<=90;h+=5){const [d,H]=hz2eq(h,A);pts.push(pXY(rOf(d),H));}
+    el('path',{d:'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L'),fill:'none',stroke:'#7fffd4','stroke-width':1,opacity:.7},sh);});
+  {const [d,H]=hz2eq(90,0),[x,y]=pXY(rOf(d),H);el('circle',{cx:x,cy:y,r:4,fill:'#7fffd4'},sh);const t=el('text',{x:x+6,y:y+4,'font-size':12,fill:'#7fffd4','font-weight':700},sh);t.textContent='頭頂 90°';}
+  const FACE={S:0,N:180,E:-90,W:90};
+  function update(){
+    const lst=lstOf(doy,hr);
+    disk.setAttribute('transform',`rotate(${-lst*15} ${C} ${C})`);
+    root.setAttribute('transform',`rotate(${FACE[face]} ${C} ${C})`);
+    sh.style.display=sheet?'':'none';
+    const ps=raPsi(dateRa(doy)),[a,b]=pXY(RC+2,ps),[c1,d1]=pXY(RC+26,ps-1.6),[e1,f1]=pXY(RC+26,ps+1.6);
+    mark.setAttribute('d',`M${a} ${b} L${c1} ${d1} L${e1} ${f1} Z`);
+    $('pDoyOut').textContent=fmtDoy(doy);$('pHrOut').textContent=fmtHr(hr);
+    $('pHow').textContent=`把「${fmtDoy(doy)}」轉到「${Math.floor(hr%24)} 時」`;
+    const vis=CONS.map(c=>[c,altaz(c.ra,c.dec,lst)[0]]).filter(x=>x[1]>10).sort((x,y)=>y[1]-x[1]).map(x=>x[0].n);
+    $('pSee').textContent=vis.join('、')||'-';
+  }
+  $('pDoy').addEventListener('input',e=>{doy=+e.target.value;update();});
+  $('pHr').addEventListener('input',e=>{hr=+e.target.value;update();});
+  document.querySelectorAll('[data-face]').forEach(b=>b.addEventListener('click',()=>{
+    face=b.dataset.face;document.querySelectorAll('[data-face]').forEach(x=>x.classList.toggle('on',x===b));update();}));
+  $('altSheet').addEventListener('click',e=>{sheet=!sheet;e.target.classList.toggle('on',sheet);update();});
+  // 拖曳轉動星盤（改變時刻）
+  let dragA=null;
+  const ang=ev=>{const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return {a:deg(Math.atan2(q.y-C,q.x-C)),r:Math.hypot(q.x-C,q.y-C)};};
+  svg.addEventListener('pointerdown',e=>{const q=ang(e);if(q.r>270)return;dragA=q.a;svg.setPointerCapture(e.pointerId);});
+  svg.addEventListener('pointermove',e=>{if(dragA===null)return;const q=ang(e);let da=q.a-dragA;if(da>180)da-=360;if(da<-180)da+=360;dragA=q.a;
+    hr=Math.max(18,Math.min(30,hr-da/15));$('pHr').value=hr;update();});
+  svg.addEventListener('pointerup',()=>dragA=null);svg.addEventListener('pointercancel',()=>dragA=null);
+  update();
+  makeQuiz('quiz6',[
+    {q:'星座盤的高度角透明片會標示方位和高度角，將立體的天空用平面來表示。',o:TF,a:0,why:'星座盤和高度角透明片，就是把立體的天空畫成平面。',hint:'打開「高度角透明片」看看上面畫了什麼。'},
+    {q:'使用星座盤時，要把什麼對準什麼？',o:['日期對準時刻','月份對準方位','星座對準北極星'],a:0,why:'轉動星盤，把觀測的日期對準觀測的時刻。',hint:'看看「使用步驟」第 1 步。'},
+    {q:'面向東方觀星時，星座盤要怎麼拿？',o:['把「東」轉到下面，舉到頭上','把「西」轉到下面','平放在地上看'],a:0,why:'面向哪一方，就把那一方轉到下面。',hint:'按「面向：東方」看看星座盤怎麼轉。'},
+    {q:'關於天文軟體和天文 APP，哪一個「不正確」？',o:['可以模擬星星在夜空的位置','可以和實際星空比對','可以呈現不同時間的星空','操作時需要高度角透明片'],a:3,why:'天文 APP 不需要高度角透明片；透明片是配合星座盤用的。',hint:'看看下面的比較表。'}
+  ]);
+})();
+
+/* =========================================================
+   7. 模擬考
+   ========================================================= */
+const TF_BANK=[
+  ['s1','太陽高度角越大，物體影子越長；太陽高度角越小，物體影子越短。',1,'高度角越大，影子越短。'],
+  ['s1','太陽、物體頂端到影子末端的連線與地面的夾角，就是太陽高度角。',0,'這就是高度角的定義。'],
+  ['s1','影子的方向和太陽的方位相反。',0,'太陽在東南方，影子就在西北方。'],
+  ['s1','同一時間、同一地點，竿子越長，量到的太陽高度角越大。',1,'竿子長短不影響高度角。'],
+  ['s2','太陽每天東升西落，但不同天的日出和日落，太陽的方位不太一樣。',0,'夏至偏北、冬至偏南，每天都有一點不同。'],
+  ['s2','春分和秋分，太陽從正東方升起、正西方落下。',0,'春分、秋分的路線大致相同。'],
+  ['s2','中午是一天中太陽高度角最小的時候。',1,'中午高度角最大。'],
+  ['s2','夏至時，太陽從東偏南方升起。',1,'夏至從東偏北升起。'],
+  ['s2','冬至是一年中白天最短、晚上最長的一天。',0,'冬至晝短夜長。'],
+  ['s2','同一個地點，冬天中午的太陽高度角比夏天中午大。',1,'冬天太陽比較低，高度角比較小。'],
+  ['s3','木星是八大行星中體積第二大的行星，具有最大、最亮的環。',1,'木星最大；有最大最亮環的是土星。'],
+  ['s3','太陽系是以地球為中心，所以太陽和其他八大行星會圍繞著地球運行。',1,'太陽系以太陽為中心。'],
+  ['s3','太陽是一顆會發出光和熱的恆星，我們在地球上可以明顯感受到太陽的光和熱。',0,'太陽是恆星。'],
+  ['s3','火星是八大行星中最熱的行星。',1,'最熱的是金星；火星是橘紅色。'],
+  ['s3','行星自己不會發光，我們看得到行星，是因為它反射太陽光。',0,'只有恆星會自己發光。'],
+  ['s4','古人將較亮的相鄰星星用假想線條連接，組成圖案並命名，稱為星座。',0,'這就是星座。'],
+  ['s4','北極星位於小熊座，是天上最大、最亮的星星。',1,'北極星不是最亮的星。'],
+  ['s4','面向北方觀察，星星會以北極星為中心逆時針轉動。',0,'逆時針轉動。'],
+  ['s4','北極星的亮度會隨著季節改變。',1,'北極星的亮度不會隨季節改變。'],
+  ['s5','不同季節的夜晚，在同一時間、同一地點觀星，我們能看到的星星和星座都相同。',1,'不同季節看到的星座不一樣。'],
+  ['s5','獵戶座是冬季夜晚容易看到的星座。',0,'獵戶座是冬季的代表星座。'],
+  ['s5','光年是時間的單位。',1,'光年是距離的單位。'],
+  ['s6','星座盤的高度角透明片會標示方位和高度角，將立體的天空用平面來表示。',0,'星座盤把立體的天空畫成平面。'],
+  ['s6','使用天文應用程式時，一定要搭配高度角透明片。',1,'天文 APP 不需要高度角透明片。'],
+  ['s6','使用星座盤時，要把觀測的日期對準觀測的時刻。',0,'日期對準時刻。']
+].map((x,i)=>({id:'t'+i,sec:x[0],q:x[1],o:['○','✕'],a:x[2],why:x[3]}));
+const MC_BANK=[
+  ['s3','下列關於火星的敘述，哪一項正確？',['是最熱的行星，表面溫度可達 480℃','位於木星和土星之間','可以發出光和熱','表面看起來是橘紅色的'],3,'火星是橘紅色；最熱是金星；它在地球和木星之間；會發光發熱的是恆星。'],
+  ['s5','下列關於四季星空的敘述，哪一項正確？',['一年中，每天晚上都能在夜空中看見獵戶座','夏季大三角是指牛郎星、織女星和天津四','天蠍座和天鷹座都是冬季很容易觀察到的星座','獵戶座是夏季很容易觀察到的星座'],1,'夏季大三角＝牛郎星、織女星、天津四；獵戶座是冬季星座；天蠍座、天鷹座是夏季星座。'],
+  ['s2','11 月 4 日上午 10 時，在操場測得的太陽方位是東南方，同一天下午 4 時，在同一地點測得的太陽方位應為？',['西方','東北方','西南方','西北方'],2,'上午在東、下午在西；秋冬太陽偏南，所以是西南方。'],
+  ['s2','下列關於太陽位置的敘述，哪一項是正確的？',['夏至日出的方位為東偏北方','春分日出的方位為東偏南方','秋分日出的方位會在西方','冬至日出的位置為西偏南方'],0,'夏至東偏北；春分秋分正東；冬至東偏南（日出一定在東邊）。'],
+  ['s2','下列關於太陽在天空中運行的敘述，哪一項是正確的？',['中午是一天中太陽高度角最小的時候','一年中，日出、日落最偏北的季節是冬季','同一天中，太陽的高度角會由大漸漸變小，再由小漸漸變大','春分和秋分的太陽運行軌跡會大致相同'],3,'春分、秋分的路線大致相同。其他三個都說反了。'],
+  ['s4','下列哪一個現象「不會」隨季節呈現有規律的變化？',['日出、日落的方位','太陽的高度角','北極星的亮度','四季星空'],2,'北極星的亮度不會隨季節改變。'],
+  ['s6','下列關於天文軟體及天文應用程式的敘述，何者「不正確」？',['可以模擬星星在夜空的位置','使用天文應用程式可以和實際星空比對','可以呈現不同時間的星空','操作時需要高度角透明片'],3,'天文 APP 不需要高度角透明片。'],
+  ['s5','下列哪一個單位最適合用來描述星星之間的距離？',['公里','光年','毫米','奈米'],1,'星星非常遠，要用光年。'],
+  ['s2','6 月 21 日上午 10 時太陽高度角為 66 度，在 12 月 1 日相同時間，太陽高度角最有可能是幾度？',['35 度','70 度','66 度','80 度'],0,'冬天太陽比較低，同一時間高度角變小很多。'],
+  ['s3','天王星、海王星、土星、木星，離太陽由近到遠的排序何者正確？',['天王星－海王星－木星－土星','木星－土星－天王星－海王星','木星－海王星－土星－天王星','海王星－木星－天王星－土星'],1,'水金地火「木土天海」。'],
+  ['s3','下列哪一個會自己發出光和熱？',['地球','月球','太陽','火星'],2,'太陽是恆星，會發光發熱。'],
+  ['s3','哪一顆行星擁有最大、最亮的環？',['木星','天王星','土星','海王星'],2,'土星的環最大最亮。'],
+  ['s5','下列哪一顆星「不屬於」夏季大三角？',['織女星','牛郎星','天津四','參宿四'],3,'參宿四在獵戶座，是冬季大三角的星。'],
+  ['s5','冬天的晚上，最容易看到哪一個星座？',['天蠍座','獵戶座','天鷹座','天琴座'],1,'獵戶座是冬季代表星座。'],
+  ['s2','一年之中，哪一天白天最長？',['春分','夏至','秋分','冬至'],1,'夏至晝長夜短。'],
+  ['s2','在嘉義，夏至中午 12 時太陽大約在哪裡？',['正南方的低空','幾乎在頭頂','正北方的低空','正東方'],1,'嘉義夏至中午高度角約 90°，幾乎在頭頂。'],
+  ['s1','上午 9 時，竿子的影子指向西北方，太陽在哪一個方位？',['東南方','西北方','東北方','西南方'],0,'太陽在影子的相反方向。'],
+  ['s1','用太陽觀測器量高度角，要量哪兩者的夾角？',['吸管和棉線','棉線和地面','吸管和地面','影子和吸管'],1,'棉線和地面的夾角。'],
+  ['s6','使用星座盤觀星時，下列哪一個做法正確？',['把觀測的日期對準觀測的時刻','把月份對準方位','白天對著太陽使用','面向北方時，把「南」字轉到下面'],0,'日期對準時刻；面向哪一方，就把那一方轉到下面。'],
+  ['s4','下列哪一組星座，常被用來尋找北極星？',['北斗七星和仙后座','獵戶座和天蠍座','天琴座和天鷹座','金牛座和雙子座'],0,'用北斗七星、仙后座找北極星。']
+].map((x,i)=>({id:'m'+i,sec:x[0],q:x[1],o:x[2],a:x[3],why:x[4]}));
+const NUM=['①','②','③','④'];
+let EX=null;
+function newExam(onlyWrong){
+  const W=Prog.st.wrong;
+  let tf,mc,big;
+  if(onlyWrong){tf=TF_BANK.filter(q=>W.includes(q.id));mc=MC_BANK.filter(q=>W.includes(q.id));big=[];}
+  else{
+    tf=shuffle(TF_BANK).slice(0,10);mc=shuffle(MC_BANK).slice(0,10);
+    big=[
+      {type:'ck',sec:'s1',q:'小翔利用太陽觀測器觀測太陽時，應注意哪些事項？請把正確的句子打勾。',items:shuffle(CK_OBS).slice(0,5)},
+      {type:'mt',sec:'s3',q:'下列是有關太陽系行星的敘述，請選出正確的行星。',items:shuffle(MT_PLANETS).slice(0,5)},
+      {type:'ck',sec:'s2',q:'下表是嘉義地區一年四季代表日觀測太陽的紀錄表，從表中可以發現哪些現象？請把正確的句子打勾。',items:shuffle(CK_TABLE).slice(0,5),table:true},
+      {type:'ck',sec:'s4',q:'下列是有關北極星的敘述，請把正確的句子打勾。',items:shuffle(CK_POLARIS).slice(0,5)}
+    ];
+  }
+  EX={onlyWrong,tf,mc,big,ans:{},graded:false};
+  const box=$('examBox');box.innerHTML='';$('examResult').style.display='none';
+  if(!tf.length&&!mc.length&&!big.length){box.innerHTML='<div class="card">🎉 錯題本是空的！</div>';return;}
+  const part=(title,qs,start)=>{
+    const c=document.createElement('div');c.className='card exsec';c.innerHTML='<h3>'+title+'</h3>';
+    qs.forEach((q,i)=>{
+      const d=document.createElement('div');d.className='exq';d.dataset.id=q.id;
+      d.innerHTML=`<p class="qt"><b>${start+i+1}.</b> ${q.q}</p>`;
+      const o=document.createElement('div');o.className='opts';
+      q.o.forEach((t,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=q.o.length===2?t:NUM[j]+' '+t;
+        b.addEventListener('click',()=>{if(EX.graded)return;EX.ans[q.id]=j;o.querySelectorAll('.opt').forEach((x,k)=>x.classList.toggle('sel',k===j));});o.appendChild(b);});
+      const fb=document.createElement('div');fb.className='fb';
+      d.append(o,fb);c.appendChild(d);
+    });
+    box.appendChild(c);
+  };
+  if(tf.length)part(`一、是非題（每題 3 分，共 ${tf.length*3} 分）`,tf,0);
+  if(mc.length)part(`二、選擇題（每題 3 分，共 ${mc.length*3} 分）`,mc,0);
+  if(big.length){
+    const c=document.createElement('div');c.className='card exsec';c.innerHTML='<h3>三、做一做（每題 10 分，每小題 2 分）</h3>';
+    big.forEach((b,i)=>{
+      const d=document.createElement('div');d.className='exq';
+      d.innerHTML=`<p class="qt"><b>${i+1}.</b> ${b.q}</p>`+(b.table?'<div style="overflow-x:auto">'+$('recTable').outerHTML.replace(' id="recTable"','').replace(/ class="hl"/g,'')+'</div>':'');
+      const w=document.createElement('div');w.className=b.type==='ck'?'check':'';d.appendChild(w);
+      b.w=b.type==='ck'?checkWidget(w,b.items):matchWidget(w,b.items,PL_CH);
+      const fb=document.createElement('div');fb.className='fb';d.appendChild(fb);b.el=d;
+      c.appendChild(d);
+    });
+    box.appendChild(c);
+  }
+  const sub=document.createElement('div');sub.className='card btnrow';
+  sub.innerHTML='<button class="btn" id="submitEx">交卷</button><span class="result" id="subMsg"></span>';
+  box.appendChild(sub);
+  $('submitEx').addEventListener('click',gradeExam);
+  window.scrollTo({top:$('examBox').offsetTop-70,behavior:'smooth'});
+}
+function gradeExam(){
+  if(EX.graded)return;
+  const all=EX.tf.concat(EX.mc),left=all.filter(q=>EX.ans[q.id]===undefined).length;
+  const btn=$('submitEx');
+  if(left&&!btn.dataset.sure){btn.dataset.sure=1;$('subMsg').textContent=`還有 ${left} 題沒作答，確定要交卷嗎？再按一次「交卷」。`;return;}
+  EX.graded=true;$('examBox').classList.add('graded');
+  let got=0,full=0;const per={};
+  const add=(sec,g,f)=>{per[sec]=per[sec]||{g:0,f:0};per[sec].g+=g;per[sec].f+=f;got+=g;full+=f;};
+  const review=sec=>`<button class="btn ghost sm" data-to="${sec}">📖 回 ${SECNAME[sec]} 複習</button>`;
+  const W=new Set(Prog.st.wrong);
+  all.forEach(q=>{
+    const d=document.querySelector(`.exq[data-id="${q.id}"]`),ok=EX.ans[q.id]===q.a;
+    add(q.sec,ok?3:0,3);d.classList.add(ok?'ok':'ng');
+    d.querySelectorAll('.opt').forEach((x,k)=>{if(k===q.a)x.classList.add('ans');});
+    d.querySelector('.fb').innerHTML=(ok?'✅ ':'❌ 正確答案：'+(q.o.length===2?q.o[q.a]:NUM[q.a])+'。')+q.why+(ok?'':' '+review(q.sec));
+    if(ok)W.delete(q.id);else W.add(q.id);
+  });
+  EX.big.forEach(b=>{
+    const ok=b.w.grade();add(b.sec,ok*2,b.items.length*2);
+    b.el.classList.add(ok===b.items.length?'ok':'ng');
+    b.el.querySelector('.fb').innerHTML=`得 ${ok*2} / ${b.items.length*2} 分。`+(ok<b.items.length?' '+review(b.sec):'');
+  });
+  Prog.st.wrong=[...W];
+  const score=EX.onlyWrong?Math.round(got/full*100):got;
+  const now=new Date();
+  Prog.st.exam.push({s:score,full:!EX.onlyWrong,d:(now.getMonth()+1)+'/'+now.getDate()});
+  if(Prog.st.exam.length>20)Prog.st.exam.shift();
+  Prog.save();
+  const secs=Object.keys(per).sort();
+  const weak=secs.filter(s=>per[s].g/per[s].f<0.8);
+  const r=$('examResult');r.style.display='';
+  r.innerHTML=`<h2>${EX.onlyWrong?'錯題練習結果':'模擬考成績'}</h2>
+    <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+      <div class="score">${score}<span style="font-size:1.1rem;color:var(--muted)">${EX.onlyWrong?' %':' 分'}</span></div>
+      <div class="hook" style="margin:0">${score>=90?'🏆 太厲害了！':score>=80?'👍 很不錯，再把錯的弄懂就完美了！':score>=60?'💪 及格了，照下面的建議再複習一次。':'📚 先回到建議的區域複習，再來挑戰！'}</div>
+    </div>
+    <h3 style="margin:12px 0 4px;font-size:1.05rem">各區得分</h3>`+
+    secs.map(s=>{const p=Math.round(per[s].g/per[s].f*100);return `<div class="secbar"><span>${SECNAME[s]}</span><div class="bar"><i style="width:${p}%;background:${p>=80?'var(--ok)':p>=60?'var(--sun)':'var(--bad)'}"></i></div><span>${per[s].g}/${per[s].f}</span></div>`;}).join('')+
+    (weak.length?'<p style="margin:10px 0 4px"><b>建議複習：</b></p><div class="btnrow">'+weak.map(s=>`<button class="btn" data-to="${s}">${SECNAME[s]}</button>`).join('')+'</div>':'<p><b>每一區都有 80% 以上，太棒了！</b></p>')+
+    `<div class="btnrow" style="margin-top:14px"><button class="btn ghost" data-act="exam">再做一份新的</button>${Prog.st.wrong.length?`<button class="btn ghost" data-act="wrong">練錯題本（${Prog.st.wrong.length} 題）</button>`:''}</div>
+    <p class="hook" style="margin-top:8px;font-size:.88rem">往上捲可以看每一題的解答。是非、選擇題答錯的題目會自動放進「錯題本」。</p>`;
+  $('submitEx').disabled=true;$('submitEx').textContent='已交卷';$('subMsg').textContent='';
+  renderHome();
+  window.scrollTo({top:r.offsetTop-70,behavior:'smooth'});
+}
+
+/* ---------- 開始 ---------- */
+renderHome();
+go(location.hash.slice(1)||'s0',true);
 
 })();
 </script>
@@ -835,9 +1940,43 @@ try {
 if (!ok) {
   // 無法載入 3D（沒有網路或瀏覽器不支援）：改用平面圖
   window.use2D();
+  window.useOrbit2D();
 } else {
   init();
+  try { initOrbit(); } catch (e) { console.error(e); window.useOrbit2D(); }
 }
+
+// ---- 文字標籤 ----
+function makeLabel(text, color, size = 1, bg) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 128;
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
+  sp.renderOrder = 10;
+  sp.userData.draw = (t, col) => {
+    const g = c.getContext('2d');
+    g.clearRect(0, 0, 512, 128);
+    g.font = 'bold 76px "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    let w = g.measureText(t).width;
+    if (w > 450) { g.font = 'bold ' + Math.floor(76 * 450 / w) + 'px "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif'; w = g.measureText(t).width; }
+    if (bg) {
+      g.fillStyle = bg;
+      const x0 = 256 - w / 2 - 22, rr = 40;
+      g.beginPath();
+      if (g.roundRect) g.roundRect(x0, 14, w + 44, 100, rr); else g.rect(x0, 14, w + 44, 100);
+      g.fill();
+    }
+    g.lineWidth = 10; g.strokeStyle = 'rgba(255,255,255,.85)';
+    if (!bg) g.strokeText(t, 256, 66);
+    g.fillStyle = col || color; g.fillText(t, 256, 66);
+    tex.needsUpdate = true;
+  };
+  sp.userData.draw(text);
+  sp.scale.set(size * 4, size, 1);
+  return sp;
+}
+
 
 function init() {
   // 若之前因為載入太慢先換成平面圖，這裡換回 3D
@@ -893,36 +2032,6 @@ function init() {
   Object.assign(sunLight.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 0.5, far: 50 });
   sunLight.shadow.bias = -0.0005;
   scene.add(sunLight, sunLight.target);
-
-  // ---- 文字標籤 ----
-  function makeLabel(text, color, size = 1, bg) {
-    const c = document.createElement('canvas'); c.width = 512; c.height = 128;
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
-    sp.renderOrder = 10;
-    sp.userData.draw = (t, col) => {
-      const g = c.getContext('2d');
-      g.clearRect(0, 0, 512, 128);
-      g.font = 'bold 76px "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
-      g.textAlign = 'center'; g.textBaseline = 'middle';
-      const w = g.measureText(t).width;
-      if (bg) {
-        g.fillStyle = bg;
-        const x0 = 256 - w / 2 - 22, rr = 40;
-        g.beginPath();
-        if (g.roundRect) g.roundRect(x0, 14, w + 44, 100, rr); else g.rect(x0, 14, w + 44, 100);
-        g.fill();
-      }
-      g.lineWidth = 10; g.strokeStyle = 'rgba(255,255,255,.85)';
-      if (!bg) g.strokeText(t, 256, 66);
-      g.fillStyle = col || color; g.fillText(t, 256, 66);
-      tex.needsUpdate = true;
-    };
-    sp.userData.draw(text);
-    sp.scale.set(size * 4, size, 1);
-    return sp;
-  }
 
   // ---- 地面、方位線、天空圓頂 ----
   const groundMat = new THREE.MeshStandardMaterial({ color: 0x9ccc65, roughness: 1 });
@@ -1154,6 +2263,138 @@ function init() {
 
   window.sun3dApi = { update };
   if (window.sunState) update(window.sunState);
+}
+
+// ===== 3D：地球繞太陽，四季星座（three.js） =====
+function initOrbit() {
+  const wrap = document.getElementById('orbit3d');
+  const { STARS, CONS, SEA } = window.SKYDATA;
+  const SEASONAL = CONS.filter(c => c.s !== 'n');
+  const ER = 10, CR = 25, YS = 0.14;
+  // 角度 a（度）➜ 位置：從北方往下看，逆時針（和地球公轉方向一樣）
+  const ring = (a, r, y = 0) => new THREE.Vector3(r * Math.cos(a * Math.PI / 180), y, -r * Math.sin(a * Math.PI / 180));
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  wrap.innerHTML = '';
+  wrap.appendChild(renderer.domElement);
+  const hint = document.createElement('div');
+  hint.className = 'hint3d';
+  hint.textContent = '👆 拖曳可以轉動，雙指或滾輪可以放大縮小';
+  wrap.appendChild(hint);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x050b1f);
+  const camera = new THREE.PerspectiveCamera(45, 1.6, 0.1, 400);
+  camera.position.set(0, 36, 42);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.enablePan = false;
+  controls.minDistance = 12; controls.maxDistance = 90;
+  controls.addEventListener('start', () => { hint.style.opacity = 0; });
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.12));
+  const light = new THREE.PointLight(0xffffff, 3.2, 0, 0);
+  scene.add(light);
+
+  // 遠方小星星
+  {
+    const g = new THREE.BufferGeometry(), pts = [];
+    for (let i = 0; i < 700; i++) {
+      const u = Math.random() * 2 - 1, t = Math.random() * Math.PI * 2, r = 120;
+      pts.push(r * Math.sqrt(1 - u * u) * Math.cos(t), r * u, r * Math.sqrt(1 - u * u) * Math.sin(t));
+    }
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0x8899bb, size: 0.35 })));
+  }
+
+  // 太陽
+  const sun = new THREE.Mesh(new THREE.SphereGeometry(1.8, 32, 24), new THREE.MeshBasicMaterial({ color: 0xffcf3f }));
+  scene.add(sun);
+  const gc = document.createElement('canvas'); gc.width = gc.height = 128;
+  const gg = gc.getContext('2d'), grd = gg.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grd.addColorStop(0, 'rgba(255,230,120,1)'); grd.addColorStop(0.3, 'rgba(255,190,60,.5)'); grd.addColorStop(1, 'rgba(255,170,0,0)');
+  gg.fillStyle = grd; gg.fillRect(0, 0, 128, 128);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  glow.scale.set(9, 9, 1); scene.add(glow);
+  const sunLab = makeLabel('太陽', '#ffd166', 2); sunLab.position.set(0, 3.2, 0); scene.add(sunLab);
+
+  // 公轉軌道與月份
+  {
+    const pts = []; for (let a = 0; a <= 360; a += 3) pts.push(ring(a, ER));
+    scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x3a5078 })));
+    const MD = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; let acc = 0;
+    MD.forEach((m, i) => {
+      const a = 360 * (acc + 15 - 265) / 365.2422; acc += m;
+      const l = makeLabel((i + 1) + '月', '#8fa8d8', 1.1); l.position.copy(ring(a, ER - 1.4, 0.2)); scene.add(l);
+    });
+  }
+
+  // 地球、夜晚的視野
+  const earth = new THREE.Group(); scene.add(earth);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.9, 32, 24), new THREE.MeshStandardMaterial({ color: 0x2f7fd0, roughness: 0.8 }));
+  earth.add(ball);
+  const earthLab = makeLabel('地球', '#cfe0ff', 1.6); earthLab.position.set(0, 1.9, 0); earth.add(earthLab);
+  const fanMat = new THREE.MeshBasicMaterial({ color: 0x6f8cff, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false });
+  const fan = new THREE.Mesh(new THREE.CircleGeometry(CR - ER + 3, 48, -80 * Math.PI / 180, 160 * Math.PI / 180), fanMat);
+  fan.rotation.x = -Math.PI / 2; earth.add(fan);
+  const nightLab = makeLabel('晚上看得到的方向', '#b9c8ff', 1.8); scene.add(nightLab);
+  const dayLab = makeLabel('白天：被陽光蓋住', '#ffd166', 1.4); scene.add(dayLab);
+  const arrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 4, 0x9fb4ff, 0.9, 0.5);
+  earth.add(arrow);
+
+  // 四季星座（圍在很遠的地方）
+  const cons = SEASONAL.map(c => {
+    const g = new THREE.Group();
+    const col = new THREE.Color(SEA[c.s].c);
+    const P = n => ring(STARS[n][0] * 15, CR, STARS[n][1] * YS);
+    const lm = new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.8 });
+    const seg = [];
+    c.l.forEach(([a, b]) => { seg.push(P(a), P(b)); });
+    if (seg.length) g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg), lm));
+    const sm = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true });
+    c.stars.forEach(n => {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(Math.max(0.12, 0.34 - 0.07 * STARS[n][2]), 10, 8), sm);
+      m.position.copy(P(n)); g.add(m);
+    });
+    const lab = makeLabel(c.n, SEA[c.s].c, 2.3);
+    lab.position.copy(ring(c.ra * 15, CR + 1.5, c.dec * YS + 2.8));
+    scene.add(g, lab);
+    return { c, lm, sm, lab };
+  });
+  [['w', 6.2, '冬季星座'], ['sp', 12.4, '春季星座'], ['su', 18.4, '夏季星座'], ['au', 23.4, '秋季星座']].forEach(([s, ra, t]) => {
+    const l = makeLabel(t, SEA[s].c, 3.2); l.position.copy(ring(ra * 15, CR + 5, -7.5)); scene.add(l);
+  });
+
+  function update(doy) {
+    const th = 360 * (doy - 265) / 365.2422;            // 地球位置 = 半夜正對的方向
+    earth.position.copy(ring(th, ER));
+    earth.rotation.y = th * Math.PI / 180;               // 視野扇形朝外（背對太陽）
+    nightLab.position.copy(ring(th, ER + 7, 2));
+    dayLab.position.copy(ring(th + 180, 3, 5));
+    cons.forEach(o => {
+      let d = Math.abs(((o.c.ra * 15 - th) % 360 + 540) % 360 - 180);
+      const k = d < 75 ? 1 : d < 105 ? 0.45 : 0.12;
+      o.lm.opacity = 0.85 * k; o.sm.opacity = Math.max(0.15, k); o.lab.material.opacity = Math.max(0.2, k);
+    });
+  }
+
+  function resize() {
+    const w = wrap.clientWidth || 700, h = Math.max(300, Math.min(520, Math.round(w * 0.62)));
+    renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  resize();
+  new ResizeObserver(resize).observe(wrap);
+  const sec = document.getElementById('s5');
+  function loop() {
+    requestAnimationFrame(loop);
+    if (!sec.classList.contains('on')) return;
+    if (wrap.clientWidth && Math.abs(renderer.domElement.width / renderer.getPixelRatio() - wrap.clientWidth) > 2) resize();
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(loop);
+  window.orbitApi = { update };
+  update(window.skyDoy ? window.skyDoy() : 227);
 }
 </script>
 </body>
