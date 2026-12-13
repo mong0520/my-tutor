@@ -440,7 +440,7 @@ const RULES=`<div class="why" style="text-align:left">
   6. 🔫 打小飛碟；⚡ 可打裝甲飛碟；☄️ 和 🎯 才打得動魔王。</div>`;
 /* 開始畫面：按「開始」才開打 */
 function title(){
-  S={ammo:[4,2,0,0],gun:0,hp:3,wave:1,score:0,foes:[],over:false,playing:false,busy:false,loading:false};
+  S={ammo:[0,0,0,0],gun:0,hp:3,wave:1,score:0,foes:[],over:false,playing:false,busy:false,loading:false};
   closeQuiz();arena.querySelectorAll('.ufo').forEach(e=>e.remove());placeShip();log('');$('where').textContent='';hud();
   const box=open(`<div class="title">《星空大戰》</div><p>準備好了嗎？</p>${RULES}`);
   const b=document.createElement('button');b.className='btn go';b.textContent='▶ 開始（按 Enter）';b.onclick=countdown;box.appendChild(b);b.focus();
@@ -449,7 +449,7 @@ function countdown(){
   audio();document.activeElement.blur();$('modal').style.display='none';
   placeShip();scrollTo(0,0);spawn();
   const c=document.createElement('div');c.className='count';arena.appendChild(c);let n=3;
-  const tick=()=>{if(n){c.textContent=n--;setTimeout(tick,1000);}else{c.remove();S.playing=true;log('開打！按發射鈕或空白鍵開砲。','#ffd166');}};tick();
+  const tick=()=>{if(n){c.textContent=n--;setTimeout(tick,1000);}else{c.remove();S.playing=true;log('開打！子彈是空的，先按 F 答題裝子彈。','#ffd166');}};tick();
 }
 function help(){
   if(!S.playing||S.over||S.busy)return;
