@@ -233,12 +233,16 @@ let beat=0;
 const arena=$('arena'),quiz=$('quiz'),shipEl=$('cannon');
 for(let i=0;i<60;i++){const d=document.createElement('i');d.className='st';d.style.left=rnd(100)+'%';d.style.top=rnd(100)+'%';d.style.opacity=Math.random();arena.appendChild(d);}
 const ship=lv=>`<svg viewBox="0 0 80 44"><ellipse cx="40" cy="28" rx="36" ry="11" fill="${FOES[lv].c}"/><path d="M22 25a18 18 0 0 1 36 0z" fill="#9fe8ff"/>${[18,40,62].map(x=>`<circle cx="${x}" cy="30" r="3.5" fill="#ffe08a"/>`).join('')}${lv===2?'<path d="M8 28h64" stroke="#fff" stroke-width="3" stroke-dasharray="6 4"/>':''}${lv===3?'<path d="M28 8l6 8 6-14 6 14 6-8-2 14H30z" fill="#ffd166"/>':''}</svg>`;
-const me={x:0,y:0};
+const me={x:0,y:0},keys={},SPEED=270;
 let last=0;
 const AW=()=>arena.clientWidth,AH=()=>arena.clientHeight;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function placeShip(){me.x=AW()/2;me.y=AH()-34;shipEl.style.transform=`translate(${me.x}px,${me.y}px) translate(-50%,-50%)`;}
-addEventListener('resize',placeShip);
+function drawShip(){
+  me.x=clamp(me.x,24,AW()-24);me.y=clamp(me.y,24,AH()-24);
+  shipEl.style.transform=`translate(${me.x}px,${me.y}px) translate(-50%,-50%)`;
+}
+function placeShip(){me.x=AW()/2;me.y=AH()-34;drawShip();}
+addEventListener('resize',()=>S&&S.playing?drawShip():placeShip());
 /* 目前位置 → 方位與高度角（畫面左邊是東、右邊是西） */
 function where(f){
   return DIRS[clamp(f.x/Math.max(1,AW()-f.w)*5|0,0,4)]+'方'+ALTS[clamp(f.y/Math.max(1,AH()-70)*3|0,0,2)][0];
@@ -287,6 +291,8 @@ function loop(t){
   const dt=Math.min(.05,(t-last)/1000||0);last=t;
   requestAnimationFrame(loop);
   if(!S||S.over||!S.playing)return;
+  const dx=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),dy=(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0);
+  if((dx||dy)&&!S.freeze){const d=Math.hypot(dx,dy);me.x+=dx/d*SPEED*dt;me.y+=dy/d*SPEED*dt;drawShip();}   // 開砲／挨打的瞬間不動，特效才對得準
   if(!S.busy){S.foes.forEach(f=>moveFoe(f,dt));lockOn();}   // 出招中敵人停住
   $('where').textContent='🎯 現在可以射：'+(S.foes.filter(f=>canHit(f)).map(f=>`${where(f)}的${FOES[f.lv].n}`).join('、')||'換槍，或裝子彈！');
 }
@@ -358,7 +364,7 @@ function sparks(x,y,c,n){
 }
 /* 開砲：蓄能 → 光束＋砲彈 → 爆炸 */
 function fire(f){
-  const g=GUNS[S.gun],st=S;
+  const g=GUNS[S.gun],st=S;S.freeze=true;
   const x=f.x+f.w/2,y=f.y+28,mx=me.x,my=me.y-20,size=g.w*4+14;
   const ball=add('ball',`left:${mx-size/2}px;top:${my-size/2}px;width:${size}px;height:${size}px;background:radial-gradient(#fff,${g.c} 55%,transparent 72%)`);
   ball.animate([{transform:'scale(.1)'},{transform:'scale(1.6)'}],{duration:450,fill:'forwards'});
@@ -372,7 +378,7 @@ function fire(f){
     add('pow','').textContent='🔥 開砲！';const pow=arena.lastChild;anim(pow,[{transform:'scale(.4)',opacity:0},{transform:'scale(1.2)',opacity:1,offset:.3},{transform:'scale(1)',opacity:0}],900);
   },480);
   setTimeout(()=>{
-    ball.remove();if(S!==st)return;
+    ball.remove();if(S!==st)return;S.freeze=false;
     S.ammo[S.gun]-=g.cost;const dmg=Math.min(f.hp,g.dmg);f.hp-=dmg;S.score+=dmg*10;hud();
     const dead=!f.hp;
     boom(dead&&f.lv===3);shake(dead?16:9);flash('#fff',dead?.6:.3);
@@ -392,12 +398,12 @@ function fire(f){
 }
 /* 敵人的回合：朝你丟一顆砲彈，少一條命 */
 function enemyTurn(f){
-  const st=S,x=f.x+f.w/2,y=f.y+40;
+  const st=S,x=f.x+f.w/2,y=f.y+40;S.freeze=true;
   log(`👾 ${FOES[f.lv].n}反擊！`,'#ff8a7a');tone('square',700,150,.6,.15);
   const orb=add('orb',`left:${x-13}px;top:${y-13}px`);
   orb.animate([{transform:'translate(0,0) scale(.4)'},{transform:`translate(${me.x-x}px,${me.y-y}px) scale(1.5)`}],{duration:750,easing:'ease-in',fill:'forwards'});
   setTimeout(()=>{
-    orb.remove();if(S!==st)return;
+    orb.remove();if(S!==st)return;S.freeze=false;
     S.hp--;hud();boom(true);flash('#ff3b30',.45);shake(14);sparks(me.x,me.y,'#ff6b5e',20);fx(me.x,me.y,'💥');
     if(S.hp<=0)return end(false);
     S.busy=false;log(`😵 被打中了！還剩 ${S.hp} 條命。按空白鍵再攻擊！`,'#ff8a7a');
@@ -432,11 +438,12 @@ const RULES=`<div class="why" style="text-align:left">
   2. <b>答對就開砲</b>；答錯換敵人攻擊，你少 1 條命（共 <b>3 條命</b>）。沒有時間限制。<br>
   3. 子彈不夠時按 <b>F</b>，過小遊戲就能裝子彈（答錯不扣命）。<br>
   4. 用數字鍵 <b>1、2、3…</b> 回答，<b>Enter</b> 繼續。<b>Q W E R</b> 換槍，<b>H</b> 看說明。<br>
-  5. 🔫 打小飛碟；⚡ 可打裝甲飛碟；☄️ 和 🎯 才打得動魔王。</div>`;
+  5. <b>↑↓←→</b> 移動你的飛船。<br>
+  6. 🔫 打小飛碟；⚡ 可打裝甲飛碟；☄️ 和 🎯 才打得動魔王。</div>`;
 /* 開始畫面：按「開始」才開打 */
 function title(){
   S={ammo:[4,2,0,0],gun:0,hp:3,wave:1,score:0,foes:[],over:false,playing:false,busy:false,loading:false};
-  closeQuiz();arena.querySelectorAll('.ufo').forEach(e=>e.remove());log('');$('where').textContent='';hud();
+  closeQuiz();arena.querySelectorAll('.ufo').forEach(e=>e.remove());placeShip();log('');$('where').textContent='';hud();
   const box=open(`<div class="title">《星空大戰》</div><p>準備好了嗎？</p>${RULES}`);
   const b=document.createElement('button');b.className='btn go';b.textContent='▶ 開始（按 Enter）';b.onclick=countdown;box.appendChild(b);b.focus();
 }
@@ -458,6 +465,7 @@ addEventListener('keydown',e=>{
     if((e.key==='Enter'||e.key==='Return'||e.code==='Enter'||e.code==='NumpadEnter')&&!e.repeat){e.preventDefault();const b=$('box').querySelector('.btn:last-of-type');if(b)b.click();}
     return;
   }
+  if(e.key.startsWith('Arrow')){e.preventDefault();keys[e.key]=true;return;}
   /* 開著注音等輸入法時 e.key 會是 Process，所以用實體按鍵 e.code 判斷 */
   const c=e.code||'';
   const k=c==='Space'?' ':/^Key[A-Z]$/.test(c)?c[3].toLowerCase():/^(Digit|Numpad)[0-9]$/.test(c)?c.slice(-1):e.key.toLowerCase();
@@ -476,6 +484,8 @@ addEventListener('keydown',e=>{
     const svg=quiz.querySelector('svg'),b=svg&&svg.pick?svg.pick[k-1]:quiz.querySelectorAll('.qbody button')[k-1];
     if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true}));}
 });
+addEventListener('keyup',e=>{delete keys[e.key];});
+addEventListener('blur',()=>{for(const k in keys)delete keys[k];});
 $('reloadBtn').onclick=e=>{e.currentTarget.blur();reload();};
 $('helpBtn').onclick=e=>{e.currentTarget.blur();help();};
 $('muteBtn').onclick=e=>{e.currentTarget.blur();mute=!mute;$('muteBtn').textContent=mute?'🔇 音效關':'🔊 音效開';};
