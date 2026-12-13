@@ -18,7 +18,14 @@ h1{font-size:1.4rem;margin:4px 0;text-align:center}
 .ufo{position:absolute;left:0;top:0;width:104px;padding:4px;border:0;background:none;cursor:pointer;color:#ffb3a7;font:inherit;font-size:.85rem;line-height:1.1;touch-action:manipulation}
 .ufo svg{width:100%;display:block;filter:drop-shadow(0 0 8px #8e7cff)}
 .cannon{position:absolute;left:0;top:0;font-size:2.4rem;line-height:1;z-index:3;pointer-events:none;filter:drop-shadow(0 0 8px #9fd3ff);rotate:0deg}
-.orb{position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#ff3b30;box-shadow:0 0 12px 4px #ff6b5e;pointer-events:none}
+.orb{position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:#ff3b30;box-shadow:0 0 16px 8px #ff6b5e;pointer-events:none;z-index:4}
+.ball{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;z-index:5}
+.spark{position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:5}
+.ring{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border:5px solid;border-radius:50%;pointer-events:none;z-index:4}
+.flash{position:absolute;inset:0;pointer-events:none;z-index:6}
+.pow{position:absolute;left:0;right:0;top:38%;text-align:center;font-size:2.6rem;font-weight:800;color:#ffd166;text-shadow:0 0 16px #fb8500,0 2px 0 #000;pointer-events:none;z-index:7}
+.ufo.aim::before{content:'🎯';position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:1.5rem}
+.ufo.aim{outline:2px solid #2ee6a8;border-radius:14px}
 .ufo.lock{outline:3px dashed #ffd166;border-radius:14px}
 .ufo svg{pointer-events:none}
 #quiz:not(:empty){margin-top:6px;background:#14204a;border:3px solid #6f8fe0;border-radius:16px;padding:8px 12px;text-align:center}
@@ -29,7 +36,7 @@ h1{font-size:1.4rem;margin:4px 0;text-align:center}
 .qbody button.btn::before{content:counter(k) " ";color:#ffd166;font-size:.75em}
 #quiz svg.pad{width:100%;max-width:250px;display:block;margin:4px auto;background:#0a1233;border-radius:12px}
 body.asking .guns,body.asking .acts{display:none}
-.laser{position:absolute;height:5px;background:#2ee6a8;box-shadow:0 0 10px #2ee6a8;transform-origin:0 50%;border-radius:3px}
+.laser{position:absolute;z-index:4;height:5px;background:#2ee6a8;box-shadow:0 0 10px #2ee6a8;transform-origin:0 50%;border-radius:3px}
 .fx{position:absolute;font-size:3.4rem;transform:translate(-50%,-50%);animation:boom .8s forwards}
 @keyframes boom{from{scale:.3}to{scale:1.6;opacity:0}}
 .hurt{animation:hurt .6s}
@@ -43,13 +50,11 @@ body.asking .guns,body.asking .acts{display:none}
 .count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;font-weight:800;color:#ffd166;pointer-events:none}
 .ufo.dive svg{filter:drop-shadow(0 0 14px #ff3b30)}
 .ufo.dive{color:#ff6b5e;font-weight:700;z-index:2}
-.timer{height:14px;background:#0a1233;border-radius:8px;overflow:hidden;margin:6px 0}
-.timer i{display:block;height:100%;background:#2ee6a8}
 .btn{border:2px solid #6f8fe0;background:#1d2d66;color:#fff;font:inherit;border-radius:999px;padding:7px 18px;cursor:pointer;margin:3px}
 .btn:hover{filter:brightness(1.3)}
 .btn.go{background:#fb8500;border-color:#ffd166;font-weight:700}
 .btn.ok{background:#2a9d8f}.btn.no{background:#c8553d}
-#log{text-align:center;min-height:1.6em;margin:6px 0;font-weight:700}
+#log{min-height:1.5em;font-weight:700;font-size:.95rem}
 .modal{position:fixed;inset:0;background:rgba(3,6,20,.8);display:none;align-items:center;justify-content:center;z-index:9;padding:12px}
 .box{background:#14204a;border:3px solid #6f8fe0;border-radius:20px;padding:16px;width:100%;max-width:520px;max-height:94vh;overflow:auto;text-align:center}
 .box h2{margin:0 0 8px;font-size:1.2rem;color:#ffd166}
@@ -69,8 +74,8 @@ input[type=range]{width:80%}
     <span>⭐ <b id="score"></b></span>
   </div>
   <div id="where"></div>
+  <div id="log"></div>
 </div>
-<div id="log"></div>
 <div class="arena" id="arena"><div class="cannon" id="cannon">🚀</div></div>
 <div id="quiz"></div>
 <div class="guns" id="guns"></div>
@@ -117,17 +122,12 @@ const BANK=[
 let S,deck=[];
 const nextQ=()=>{if(!deck.length)deck=shuffle(BANK);return deck.pop();};
 function open(html){$('box').innerHTML=html;$('modal').style.display='flex';return $('box');}
-function close(){$('modal').style.display='none';if(S&&!T)S.busy=false;render();}
 function log(t,c){$('log').style.color=c||'#eaf2ff';$('log').innerHTML=t;}
 /* 一個「選答案」畫面 */
 function ask(box,opts,ans,done){
   const row=document.createElement('div');box.appendChild(row);
   opts.forEach((t,i)=>{const b=document.createElement('button');b.className='btn';b.textContent=t;
     b.onclick=()=>{if(row.dataset.done)return;row.dataset.done=1;b.classList.add(i===ans?'ok':'no');row.children[ans].classList.add('ok');done(i===ans);};row.appendChild(b);});
-}
-function after(box,ok,why,label,fn){
-  const d=document.createElement('div');d.innerHTML=`<div class="why">${ok?'✅ 答對了！':'❌ 答錯了。'} ${why}</div>`;
-  const b=document.createElement('button');b.className='btn go';b.textContent=label;b.onclick=fn;d.appendChild(b);box.appendChild(d);
 }
 /* ---------- 攻擊小遊戲 ---------- */
 const NS='http://www.w3.org/2000/svg';
@@ -163,28 +163,28 @@ const GAMES=[
   /* 勺口兩顆星 (176,216)->(182,178) 延長 */
   const target=[182+6*4.3,178-38*4.3];
   const stars=shuffle([[target,1],[[60,40],0],[[120,110],0],[[290,120],0],[[160,30],0]]);
-  stars.forEach(([p,t])=>{const c=sv('circle',{cx:X(p[0]),cy:p[1],r:7,fill:'#ffe08a',style:'cursor:pointer'},s);
+  s.pick=[];stars.forEach(([p,t],n)=>{const tx=sv('text',{x:X(p[0])+12,y:p[1]+6,'font-size':18,'font-weight':700,fill:'#9fd3ff'},s);tx.textContent=n+1;const c=sv('circle',{cx:X(p[0]),cy:p[1],r:7,fill:'#ffe08a',style:'cursor:pointer'},s);
     const hit=sv('circle',{cx:X(p[0]),cy:p[1],r:18,fill:'transparent',style:'cursor:pointer'},s);
-    hit.onclick=()=>{if(s.dataset.done)return;s.dataset.done=1;c.setAttribute('fill',t?'#2ee6a8':'#ff6b5e');
+    s.pick.push(hit);hit.onclick=()=>{if(s.dataset.done)return;s.dataset.done=1;c.setAttribute('fill',t?'#2ee6a8':'#ff6b5e');
       sv('line',{x1:X(176),y1:216,x2:X(target[0]),y2:target[1],stroke:'#2ee6a8','stroke-dasharray':'6 5','stroke-width':2},s);done(!!t,'沿著綠色虛線就找到北極星。');};});
  },
  function aim(box,done){
   const t=pick([10,20,30,40,45,50,60,70,80]);
-  box.insertAdjacentHTML('beforeend',`<p>📐 把砲管轉到<b>高度角 ${t}°</b>（誤差 5° 以內）！</p>`);
+  box.insertAdjacentHTML('beforeend',`<p>📐 把砲管轉到<b>高度角 ${t}°</b>（誤差 5° 以內）！<br><small>按 <b>A</b>／<b>D</b> 轉動，按 <b>Enter</b> 鎖定</small></p>`);
   const s=pad(box);sv('line',{x1:20,y1:215,x2:320,y2:215,stroke:'#9ccc65','stroke-width':4},s);
   sv('path',{d:'M250 215 A210 210 0 0 0 40 5',fill:'none',stroke:'#38508f','stroke-dasharray':'4 6'},s);
   sv('line',{x1:40,y1:215,x2:40,y2:10,stroke:'#38508f'},s);
   const l=sv('line',{x1:40,y1:215,x2:240,y2:215,stroke:'#fb8500','stroke-width':12,'stroke-linecap':'round'},s);
   const r=document.createElement('input');r.type='range';r.min=0;r.max=90;r.value=0;box.appendChild(r);
   r.oninput=()=>{const a=r.value*Math.PI/180;l.setAttribute('x2',40+200*Math.cos(a));l.setAttribute('y2',215-200*Math.sin(a));};
-  const b=document.createElement('button');b.className='btn go';b.textContent='🔒 鎖定';box.appendChild(document.createElement('br'));box.appendChild(b);
+  const b=document.createElement('button');b.className='btn go';b.textContent='🔒 鎖定';b.dataset.enter=1;box.appendChild(document.createElement('br'));box.appendChild(b);
   b.onclick=()=>{b.disabled=r.disabled=true;done(Math.abs(r.value-t)<=5,`你轉到 ${r.value}°。地面是 0°，頭頂是 90°。`);};
  },
  function quick(box,done){
   const [q,o,a,why]=nextQ();box.insertAdjacentHTML('beforeend',`<p>⚡ 破解敵人護盾密碼！<br><b>${q}</b></p>`);ask(box,o,a,ok=>done(ok,why));
  }
 ];
-let gq=[],T=null;
+let gq=[];
 /* ---------- 音效（用程式合成，不需要音檔） ---------- */
 let AC=null,mute=false;
 function audio(){
@@ -214,12 +214,12 @@ const SHOT=[
   ()=>{tone('sine',2400,500,.3,.25);noise(.08,.3,6000);}
 ];
 const boom=big=>{noise(big?1.1:.6,big?.8:.55,big?1400:1000);tone('sine',140,35,big?.9:.5,.5);};
-/* ---------- 戰鬥配樂：鼓點＋低音，敵人快撞到時加快 ---------- */
+/* ---------- 戰鬥配樂：鼓點＋低音，只剩一條命時加快 ---------- */
 let beat=0;
 (function music(){
   let wait=170;
-  if(S&&S.playing&&!S.over&&!S.paused&&!document.hidden){
-    const h=S.hunter,danger=h&&Math.hypot(h.x+h.w/2-me.x,h.y+28-me.y)<170,i=beat++%16;
+  if(S&&S.playing&&!S.over&&!document.hidden){
+    const danger=S.hp===1,i=beat++%16;
     wait=danger?110:170;
     if(i%4===0)tone('sine',160,45,.14,.22);                       // 大鼓
     if(i%8===4)noise(.12,.12,4000);                               // 小鼓
@@ -229,15 +229,16 @@ let beat=0;
   }
   setTimeout(music,wait);
 })();
-/* ---------- 戰場：即時不暫停 ---------- */
-const TIME=20,SPEED=270;
+/* ---------- 戰場：回合制（我出招 → 答對開砲，答錯換敵人攻擊） ---------- */
 const arena=$('arena'),quiz=$('quiz'),shipEl=$('cannon');
 for(let i=0;i<60;i++){const d=document.createElement('i');d.className='st';d.style.left=rnd(100)+'%';d.style.top=rnd(100)+'%';d.style.opacity=Math.random();arena.appendChild(d);}
 const ship=lv=>`<svg viewBox="0 0 80 44"><ellipse cx="40" cy="28" rx="36" ry="11" fill="${FOES[lv].c}"/><path d="M22 25a18 18 0 0 1 36 0z" fill="#9fe8ff"/>${[18,40,62].map(x=>`<circle cx="${x}" cy="30" r="3.5" fill="#ffe08a"/>`).join('')}${lv===2?'<path d="M8 28h64" stroke="#fff" stroke-width="3" stroke-dasharray="6 4"/>':''}${lv===3?'<path d="M28 8l6 8 6-14 6 14 6-8-2 14H30z" fill="#ffd166"/>':''}</svg>`;
-const me={x:0,y:0,tx:null,ty:null,safe:0},keys={};
-let shots=[],last=0;
+const me={x:0,y:0};
+let last=0;
 const AW=()=>arena.clientWidth,AH=()=>arena.clientHeight;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function placeShip(){me.x=AW()/2;me.y=AH()-34;shipEl.style.transform=`translate(${me.x}px,${me.y}px) translate(-50%,-50%)`;}
+addEventListener('resize',placeShip);
 /* 目前位置 → 方位與高度角（畫面左邊是東、右邊是西） */
 function where(f){
   return DIRS[clamp(f.x/Math.max(1,AW()-f.w)*5|0,0,4)]+'方'+ALTS[clamp(f.y/Math.max(1,AH()-70)*3|0,0,2)][0];
@@ -254,153 +255,170 @@ function hud(){
     b.onclick=()=>pickGun(i);$('guns').appendChild(b);});
 }
 function render(){hud();}
-function pickGun(i){if(S.over)return;S.gun=i;log(`換成 ${GUNS[i].n}`,GUNS[i].c);hud();}
+function pickGun(i){if(S.over||S.busy||S.loading)return;S.gun=i;log(`換成 ${GUNS[i].n}`,GUNS[i].c);hud();}
 function spawn(){
-  arena.querySelectorAll('.ufo,.orb').forEach(e=>e.remove());shots=[];
+  arena.querySelectorAll('.ufo').forEach(e=>e.remove());
   S.foes=WAVES[S.wave-1].map((lv,i)=>{
     const k=FOES[lv],b=document.createElement('button');b.className='ufo';b.style.width=k.w+'px';
     const f={el:b,lv,hp:k.hp,w:k.w};
     b.innerHTML=ship(lv)+'<span></span>';b.setAttribute('aria-label',k.n);
-    b.addEventListener('pointerdown',e=>{e.stopPropagation();attack(f);});
+    b.addEventListener('click',()=>{b.blur();S.target=f;S.picked=true;attack(f);});
     arena.appendChild(b);place(f,i);return f;});
-  S.hunter=null;S.shotT=3;
+  S.target=null;
 }
-/* 從上方出現 */
-function place(f,i=rnd(3)){
-  f.x=clamp((AW()-f.w)*(.15+.35*(i%3))+rnd(60)-30,0,AW()-f.w);f.y=rnd(40);
-  const v=30+S.wave*6;f.vx=(Math.random()<.5?-1:1)*v;f.vy=(Math.random()<.5?-1:1)*v*.5;
+/* 敵人只在上半部飛來飛去，不會撞你 */
+function place(f,i){
+  f.x=clamp((AW()-f.w)*(.15+.35*(i%3))+rnd(60)-30,0,AW()-f.w);f.y=rnd(60);
+  const v=16+S.wave*3;f.vx=(Math.random()<.5?-1:1)*v;f.vy=(Math.random()<.5?-1:1)*v*.5;
   draw(f);
 }
 function draw(f){
   f.el.style.transform=`translate(${f.x}px,${f.y}px)`;
-  f.el.lastChild.textContent=`${f===S.hunter?'⚠️ ':''}${FOES[f.lv].n}${f.hp>1?' ❤'+f.hp:''}｜${where(f)}`;
+  f.el.lastChild.textContent=`${FOES[f.lv].n}${f.hp>1?' ❤'+f.hp:''}｜${where(f)}`;
 }
 function moveFoe(f,dt){
-  if(f===S.hunter){ /* 追著你的戰艦跑 */
-    const dx=me.x-(f.x+f.w/2),dy=me.y-(f.y+28),d=Math.hypot(dx,dy)||1,v=34+S.wave*8;
-    f.x+=dx/d*v*dt;f.y+=dy/d*v*dt;
-  }else{
-    if(Math.random()<dt*.2)f.vx=-f.vx;
-    f.x+=f.vx*dt;f.y+=f.vy*dt;
-    if(f.x<0)f.vx=Math.abs(f.vx); if(f.x>AW()-f.w)f.vx=-Math.abs(f.vx);
-    if(f.y<0)f.vy=Math.abs(f.vy); if(f.y>AH()*.55)f.vy=-Math.abs(f.vy);
-  }
+  if(Math.random()<dt*.2)f.vx=-f.vx;
+  f.x+=f.vx*dt;f.y+=f.vy*dt;
+  if(f.x<0)f.vx=Math.abs(f.vx); if(f.x>AW()-f.w)f.vx=-Math.abs(f.vx);
+  if(f.y<0)f.vy=Math.abs(f.vy); if(f.y>AH()*.5)f.vy=-Math.abs(f.vy);
   f.x=clamp(f.x,0,AW()-f.w);f.y=clamp(f.y,0,AH()-60);draw(f);
-}
-function shoot(f,speed){
-  const x=f.x+f.w/2,y=f.y+40,dx=me.x-x,dy=me.y-y,d=Math.hypot(dx,dy)||1;
-  const e=document.createElement('i');e.className='orb';arena.appendChild(e);
-  shots.push({e,x,y,vx:dx/d*speed,vy:dy/d*speed});tone('square',520,180,.15,.08);
-}
-function hurt(){
-  if(me.safe>0||S.over)return;
-  me.safe=2;S.hp--;hud();boom(true);fx(me.x,me.y,'💥');
-  arena.classList.remove('hurt');void arena.offsetWidth;arena.classList.add('hurt');
-  if(S.hp<=0)return end(false);
-  log(`😵 被打中了！還剩 ${S.hp} 條命。快移動！`,'#ff8a7a');
 }
 function loop(t){
   const dt=Math.min(.05,(t-last)/1000||0);last=t;
   requestAnimationFrame(loop);
-  if(!S||S.over||!S.playing||S.paused)return;
-  /* 我的戰艦 */
-  let dx=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),dy=(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0);
-  if(dx||dy){me.tx=null;const d=Math.hypot(dx,dy);me.x+=dx/d*SPEED*dt;me.y+=dy/d*SPEED*dt;}
-  else if(me.tx!==null){const ex=me.tx-me.x,ey=me.ty-me.y,d=Math.hypot(ex,ey);if(d<5)me.tx=null;else{const s=Math.min(d,SPEED*dt);me.x+=ex/d*s;me.y+=ey/d*s;}}
-  me.x=clamp(me.x,24,AW()-24);me.y=clamp(me.y,24,AH()-24);
-  me.safe=Math.max(0,me.safe-dt);
-  shipEl.style.transform=`translate(${me.x}px,${me.y}px) translate(-50%,-50%)`;
-  shipEl.style.opacity=me.safe>0&&(me.safe*8|0)%2?'.2':'1';
-  /* 敵人 */
-  if(!S.hunter||!S.foes.includes(S.hunter)){S.hunter=S.foes[rnd(S.foes.length)]||null;if(S.hunter)log('🚨 有飛碟盯上你了！','#ff8a7a');}
-  S.foes.forEach(f=>{
-    moveFoe(f,dt);
-    if(me.safe<=0&&Math.hypot(f.x+f.w/2-me.x,f.y+28-me.y)<f.w*.34+14){hurt();if(!S.over){place(f);S.hunter=null;}}
-  });
-  if(S.over)return;
-  S.shotT-=dt;
-  if(S.shotT<=0&&S.foes.length){shoot(S.foes[rnd(S.foes.length)],100+S.wave*14);S.shotT=Math.max(1.6,3.6-S.wave*.35);}
-  shots=shots.filter(b=>{
-    b.x+=b.vx*dt;b.y+=b.vy*dt;b.e.style.transform=`translate(${b.x-8}px,${b.y-8}px)`;
-    const hit=me.safe<=0&&Math.hypot(b.x-me.x,b.y-me.y)<22,out=b.x<-20||b.x>AW()+20||b.y<-20||b.y>AH()+20;
-    if(hit)hurt();
-    if(hit||out){b.e.remove();return false;}return true;
-  });
+  if(!S||S.over||!S.playing)return;
+  if(!S.busy){S.foes.forEach(f=>moveFoe(f,dt));lockOn();}   // 出招中敵人停住
   $('where').textContent='🎯 現在可以射：'+(S.foes.filter(f=>canHit(f)).map(f=>`${where(f)}的${FOES[f.lv].n}`).join('、')||'換槍，或裝子彈！');
-  /* 作答倒數 */
-  if(T&&!T.locked){
-    T.left-=dt;
-    const bar=document.querySelector('.timer i');
-    if(bar){bar.style.width=Math.max(0,T.left/TIME*100)+'%';bar.style.background=T.left<7?'#ff6b5e':'#2ee6a8';$('sec').textContent=Math.ceil(Math.max(0,T.left));}
-    if(T.left<=0){const f=T.f;closeQuiz();S.hunter=f;shoot(f,260);shoot(f,190);log('⏰ 太慢了！敵人反擊，快閃開！','#ff8a7a');}
+}
+/* 自動鎖定：目前的槍打得動的飛碟中最近的一艘；按 Tab 可以換目標 */
+const dist=f=>Math.hypot(f.x+f.w/2-me.x,f.y+28-me.y);
+function lockOn(){
+  if(!S.foes.includes(S.target)||GUNS[S.gun].lv<S.target.lv||!S.picked){
+    const ok=S.foes.filter(f=>GUNS[S.gun].lv>=f.lv),list=ok.length?ok:S.foes;
+    S.target=list.slice().sort((a,b)=>dist(a)-dist(b))[0]||null;S.picked=false;
   }
+  S.foes.forEach(f=>f.el.classList.toggle('aim',f===S.target));
+}
+function nextTarget(){
+  if(S.busy)return;
+  const list=S.foes.filter(f=>GUNS[S.gun].lv>=f.lv);if(!list.length)return;
+  S.target=list[(list.indexOf(S.target)+1)%list.length];S.picked=true;lockOn();tone('sine',900,900,.05,.1);
 }
 const canHit=f=>GUNS[S.gun].lv>=f.lv&&S.ammo[S.gun]>=GUNS[S.gun].need;
 /* ---------- 題目面板（在戰場下方，不蓋住戰場） ---------- */
-function openQuiz(title,timed){
-  quiz.innerHTML=`<div class="qhead"><b>${title}</b><button class="btn" id="qx">✕ 取消</button></div>`+(timed?'<div class="timer"><i></i></div>':'');
-  $('qx').onclick=closeQuiz;
+function openQuiz(title,cancel){
+  quiz.innerHTML=`<div class="qhead"><b>${title}</b>${cancel?'<button class="btn" id="qx">✕ 取消（Esc）</button>':''}</div>`;
+  if(cancel)$('qx').onclick=closeQuiz;
   const body=document.createElement('div');body.className='qbody';quiz.appendChild(body);
-  document.body.classList.add('asking');arena.scrollIntoView({block:'start',behavior:'smooth'});
+  document.body.classList.add('asking');
   return body;
 }
 function closeQuiz(){
-  if(T){T.f.el.classList.remove('lock');T=null;}
   S.loading=false;quiz.innerHTML='';document.body.classList.remove('asking');
 }
 function note(body,ok,why){
-  const d=document.createElement('div');d.className='why';d.textContent=(ok?'✅ ':'❌ ')+why;body.appendChild(d);
+  const d=document.createElement('div');d.className='why';d.textContent=(ok?'✅ 答對了！':'❌ 答錯了。')+why;body.appendChild(d);
+}
+function goOn(body,label,fn){
+  const b=document.createElement('button');b.className='btn go';b.textContent=label+'（Enter）';b.dataset.enter=1;
+  b.onclick=()=>{b.disabled=true;fn();};body.appendChild(b);
+}
+function question(body,done){
+  if(!gq.length)gq=shuffle(GAMES);gq.pop()(body,done);
+  arena.scrollIntoView({block:'start',behavior:'smooth'});   // 題目放好後再捲，才看得到整題
 }
 function attack(f){
-  if(!S.playing||S.over||S.paused||(T&&T.f===f))return;
+  if(!S.playing||S.over||S.busy||S.loading)return;
   const g=GUNS[S.gun];
-  if(g.lv<f.lv){log(`🛡️ ${g.n} 打不動${FOES[f.lv].n}！按 Q W E R 換槍。`,'#ff8a7a');return;}
-  if(S.ammo[S.gun]<g.need){log(`${g.n} 要有 ${g.need} 發才能打！按 F 裝子彈或換槍。`,'#ff8a7a');return;}
-  closeQuiz();log('');
-  T={f,left:TIME,locked:false};f.el.classList.add('lock');
-  question();
-}
-function question(){
-  if(!gq.length)gq=shuffle(GAMES);
-  const cur=T,body=openQuiz(`🎯 ${FOES[cur.f.lv].n}　⏱ <span id="sec">${Math.ceil(cur.left)}</span> 秒`,true);
-  gq.pop()(body,(ok,why)=>{
-    if(T!==cur||S.over)return;
-    if(ok){fire(cur.f);closeQuiz();return;}
-    note(body,false,why);
-    setTimeout(()=>{if(T===cur&&!S.over)question();},1800);   // 時間不停
+  if(g.lv<f.lv){log(`🛡️ ${g.n} 打不動${FOES[f.lv].n}！按 Q W E R 換槍。`,'#ff8a7a');tone('square',150,100,.15,.15);return;}
+  if(S.ammo[S.gun]<g.need){
+    tone('square',150,100,.15,.15);
+    log(`🪫 ${g.n} 要有 ${g.need} 發才能打！答題裝子彈。`,'#ff8a7a');reload();return;
+  }
+  S.busy=true;log('');
+  const body=openQuiz(`🎯 鎖定${FOES[f.lv].n}！答對就開砲`,false);
+  question(body,(ok,why)=>{
+    if(!body.isConnected||S.over)return;
+    note(body,ok,why);
+    if(ok){tone('sine',600,1400,.3,.2);setTimeout(()=>{closeQuiz();fire(f);},700);}
+    else goOn(body,'👾 換敵人攻擊',()=>{closeQuiz();enemyTurn(f);});
   });
 }
+/* ---------- 特效 ---------- */
 function fx(x,y,t){const e=document.createElement('div');e.className='fx';e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';arena.appendChild(e);setTimeout(()=>e.remove(),800);}
-function fire(f){
-  const g=GUNS[S.gun];
-  if(!S.foes.includes(f))return;
-  if(!canHit(f)){log('子彈或武器不對，打不出去！','#ff8a7a');return;}
-  const x=f.x+f.w/2,y=f.y+28;
-  const l=document.createElement('div');l.className='laser';
-  l.style.cssText=`left:${me.x}px;top:${me.y}px;width:${Math.hypot(x-me.x,y-me.y)}px;height:${g.w}px;background:${g.c};box-shadow:0 0 ${g.w*2}px ${g.c};transform:rotate(${Math.atan2(y-me.y,x-me.x)}rad)`;
-  arena.appendChild(l);setTimeout(()=>l.remove(),300);
-  SHOT[S.gun]();S.ammo[S.gun]-=g.cost;const dmg=Math.min(f.hp,g.dmg);f.hp-=dmg;S.score+=dmg*10;
-  fx(x,y,'💥');boom(!f.hp&&f.lv===3);hud();
-  if(f.hp){log(`命中！${FOES[f.lv].n}還有 ❤${f.hp}`,'#2ee6a8');return;}
-  log(`💥 擊落${FOES[f.lv].n}！`,'#2ee6a8');f.el.remove();S.foes=S.foes.filter(e=>e!==f);
-  if(S.foes.length)return;
-  if(S.wave>=WAVES.length)return end(true);
-  S.wave++;me.safe=2;hud();spawn();
-  log(['','🌊 裝甲飛碟來了！要用雷射砲。','🌊 更多裝甲飛碟！','🌊 全是裝甲飛碟！記得裝子彈。','👾 魔王出現！要用電漿巨砲或雷射狙擊槍。'][S.wave-1],'#ffd166');
+function add(cls,css){const e=document.createElement('div');e.className=cls;e.style.cssText=css;arena.appendChild(e);return e;}
+function anim(e,frames,ms){e.animate(frames,{duration:ms,easing:'ease-out',fill:'forwards'});setTimeout(()=>e.remove(),ms);}
+const shake=p=>arena.animate([0,1,-1,.8,-.8,.4,0].map(k=>({transform:`translate(${k*p}px,${-k*p*.6}px)`})),{duration:450});
+function flash(c,o){anim(add('flash',`background:${c}`),[{opacity:o},{opacity:0}],300);}
+function ring(x,y,c,size,ms){anim(add('ring',`left:${x}px;top:${y}px;border-color:${c};box-shadow:0 0 16px ${c}`),[{transform:'scale(.2)',opacity:1},{transform:`scale(${size})`,opacity:0}],ms);}
+function sparks(x,y,c,n){
+  for(let i=0;i<n;i++){const a=Math.random()*7,r=40+rnd(110),col=pick([c,'#ffd166','#fff']);
+    anim(add('spark',`left:${x-4}px;top:${y-4}px;background:${col};box-shadow:0 0 8px ${col}`),
+      [{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+30}px) scale(.3)`,opacity:0}],600+rnd(300));}
 }
-/* 裝子彈：題目沒有時間限制，但敵人不會停 */
+/* 開砲：蓄能 → 光束＋砲彈 → 爆炸 */
+function fire(f){
+  const g=GUNS[S.gun],st=S;
+  const x=f.x+f.w/2,y=f.y+28,mx=me.x,my=me.y-20,size=g.w*4+14;
+  const ball=add('ball',`left:${mx-size/2}px;top:${my-size/2}px;width:${size}px;height:${size}px;background:radial-gradient(#fff,${g.c} 55%,transparent 72%)`);
+  ball.animate([{transform:'scale(.1)'},{transform:'scale(1.6)'}],{duration:450,fill:'forwards'});
+  tone('sawtooth',120,900,.45,.15);
+  setTimeout(()=>{
+    SHOT[S.gun]();flash(g.c,.35);shake(6);ring(mx,my,g.c,3,350);
+    const beam=add('laser',`left:${mx}px;top:${my-g.w}px;width:${Math.hypot(x-mx,y-my)}px;height:${g.w*2}px;background:linear-gradient(${g.c},#fff,${g.c});box-shadow:0 0 ${g.w*3}px ${g.c};transform-origin:0 50%`);
+    const rot=`rotate(${Math.atan2(y-my,x-mx)}rad)`;
+    anim(beam,[{transform:rot+' scale(0,1)',opacity:1},{transform:rot+' scale(1,1.4)',opacity:1,offset:.45},{transform:rot+' scale(1,.1)',opacity:0}],480);
+    ball.animate([{transform:'scale(1.6)'},{transform:`translate(${x-mx}px,${y-my}px) scale(1)`}],{duration:220,fill:'forwards'});
+    add('pow','').textContent='🔥 開砲！';const pow=arena.lastChild;anim(pow,[{transform:'scale(.4)',opacity:0},{transform:'scale(1.2)',opacity:1,offset:.3},{transform:'scale(1)',opacity:0}],900);
+  },480);
+  setTimeout(()=>{
+    ball.remove();if(S!==st)return;
+    S.ammo[S.gun]-=g.cost;const dmg=Math.min(f.hp,g.dmg);f.hp-=dmg;S.score+=dmg*10;hud();
+    const dead=!f.hp;
+    boom(dead&&f.lv===3);shake(dead?16:9);flash('#fff',dead?.6:.3);
+    ring(x,y,g.c,dead?6:3.5,600);if(dead)ring(x,y,'#ffd166',9,850);
+    sparks(x,y,g.c,dead?36:14);fx(x,y,'💥');
+    f.el.animate([{filter:'brightness(4)'},{filter:'brightness(1)'}],{duration:400});
+    if(!dead){draw(f);S.busy=false;log(`命中！${FOES[f.lv].n}還有 ❤${f.hp}`,'#2ee6a8');return;}
+    f.el.remove();S.foes=S.foes.filter(e=>e!==f);log(`💥 擊落${FOES[f.lv].n}！`,'#2ee6a8');
+    setTimeout(()=>{
+      if(S!==st)return;
+      if(S.foes.length){S.busy=false;return;}
+      if(S.wave>=WAVES.length)return end(true);
+      S.wave++;hud();spawn();S.busy=false;
+      log(['','🌊 裝甲飛碟來了！要用雷射砲。','🌊 更多裝甲飛碟！','🌊 全是裝甲飛碟！記得裝子彈。','👾 魔王出現！要用電漿巨砲或雷射狙擊槍。'][S.wave-1],'#ffd166');
+    },900);
+  },720);
+}
+/* 敵人的回合：朝你丟一顆砲彈，少一條命 */
+function enemyTurn(f){
+  const st=S,x=f.x+f.w/2,y=f.y+40;
+  log(`👾 ${FOES[f.lv].n}反擊！`,'#ff8a7a');tone('square',700,150,.6,.15);
+  const orb=add('orb',`left:${x-13}px;top:${y-13}px`);
+  orb.animate([{transform:'translate(0,0) scale(.4)'},{transform:`translate(${me.x-x}px,${me.y-y}px) scale(1.5)`}],{duration:750,easing:'ease-in',fill:'forwards'});
+  setTimeout(()=>{
+    orb.remove();if(S!==st)return;
+    S.hp--;hud();boom(true);flash('#ff3b30',.45);shake(14);sparks(me.x,me.y,'#ff6b5e',20);fx(me.x,me.y,'💥');
+    if(S.hp<=0)return end(false);
+    S.busy=false;log(`😵 被打中了！還剩 ${S.hp} 條命。按空白鍵再攻擊！`,'#ff8a7a');
+  },750);
+}
+/* 裝子彈：過小遊戲才裝得上。沒有時間限制，答錯不扣命 */
 function reload(){
-  if(!S.playing||S.over||S.paused)return;
+  if(!S.playing||S.over||S.busy||S.loading)return;
   const gi=S.gun,g=GUNS[gi];
   if(S.ammo[gi]>=g.max){log(g.n+' 已經裝滿了！','#ffd166');return;}
-  closeQuiz();S.loading=true;
-  const [q,o,a,why]=nextQ(),body=openQuiz(`🔋 ${g.n} 裝子彈 +${g.plus}（敵人不會停！）`,false);
-  body.insertAdjacentHTML('beforeend',`<p>${q}</p>`);
-  const token=body;
-  ask(body,o,a,ok=>{
+  S.loading=true;
+  const body=openQuiz(`🔋 ${g.n} 裝子彈 +${g.plus}`,true);
+  question(body,(ok,why)=>{
+    if(!body.isConnected||S.over)return;
     if(ok){S.ammo[gi]=Math.min(g.max,S.ammo[gi]+g.plus);hud();tone('sine',500,1000,.15,.2);}
     note(body,ok,why);
-    setTimeout(()=>{if(!token.isConnected||S.over)return;closeQuiz();if(S.ammo[gi]<g.max&&S.gun===gi)reload();},ok?900:2000);
+    goOn(body,S.ammo[gi]<g.need?'再答一題':'回戰場',()=>{
+      closeQuiz();
+      if(S.ammo[gi]<g.need)reload();
+      else log(`✅ ${g.n} 現在有 ${S.ammo[gi]} 發，按空白鍵攻擊！`,'#2ee6a8');
+    });
   });
 }
 function end(win){
@@ -410,47 +428,54 @@ function end(win){
   const b=document.createElement('button');b.className='btn go';b.textContent='再玩一次';b.onclick=title;box.appendChild(b);
 }
 const RULES=`<div class="why" style="text-align:left">
-  1. <b>即時戰鬥，敵人不會停！</b>用 <b>↑↓←→</b> 移動你的戰艦（平板：點戰場空白處），躲開飛碟和紅色砲彈。<br>
-  2. <b>點飛碟</b>（或按<b>空白鍵</b>）出題，<b>${TIME} 秒內答對</b>就開火。可用滑鼠，或按數字鍵 1、2、3… 回答。<br>
-  3. 被撞到或被砲彈打中少 1 條命，你有 <b>3 條命</b>。<br>
-  4. <b>Q W E R</b> 換槍，<b>F</b> 裝子彈，<b>Esc</b> 取消題目。<br>
+  1. <b>回合制</b>：飛碟會<b>自動鎖定</b> 🎯，按<b>空白鍵</b>攻擊（<b>Tab</b> 換目標）。<br>
+  2. <b>答對就開砲</b>；答錯換敵人攻擊，你少 1 條命（共 <b>3 條命</b>）。沒有時間限制。<br>
+  3. 子彈不夠時按 <b>F</b>，過小遊戲就能裝子彈（答錯不扣命）。<br>
+  4. 用數字鍵 <b>1、2、3…</b> 回答，<b>Enter</b> 繼續。<b>Q W E R</b> 換槍，<b>H</b> 看說明。<br>
   5. 🔫 打小飛碟；⚡ 可打裝甲飛碟；☄️ 和 🎯 才打得動魔王。</div>`;
 /* 開始畫面：按「開始」才開打 */
 function title(){
-  S={ammo:[4,2,0,0],gun:0,hp:3,wave:1,score:0,foes:[],over:false,playing:false,paused:false};
-  closeQuiz();arena.querySelectorAll('.ufo,.orb').forEach(e=>e.remove());shots=[];log('');$('where').textContent='';hud();
+  S={ammo:[4,2,0,0],gun:0,hp:3,wave:1,score:0,foes:[],over:false,playing:false,busy:false,loading:false};
+  closeQuiz();arena.querySelectorAll('.ufo').forEach(e=>e.remove());log('');$('where').textContent='';hud();
   const box=open(`<div class="title">《星空大戰》</div><p>準備好了嗎？</p>${RULES}`);
-  const b=document.createElement('button');b.className='btn go';b.textContent='▶ 開始';b.onclick=countdown;box.appendChild(b);
+  const b=document.createElement('button');b.className='btn go';b.textContent='▶ 開始（按 Enter）';b.onclick=countdown;box.appendChild(b);b.focus();
 }
 function countdown(){
   audio();document.activeElement.blur();$('modal').style.display='none';
-  me.x=AW()/2;me.y=AH()-40;me.tx=null;me.safe=2;shipEl.style.transform=`translate(${me.x}px,${me.y}px) translate(-50%,-50%)`;
-  arena.scrollIntoView({block:'start'});spawn();
+  placeShip();arena.scrollIntoView({block:'start'});spawn();
   const c=document.createElement('div');c.className='count';arena.appendChild(c);let n=3;
-  const tick=()=>{if(n){c.textContent=n--;setTimeout(tick,1000);}else{c.remove();S.playing=true;log('開打！方向鍵移動，點飛碟攻擊。','#ffd166');}};tick();
+  const tick=()=>{if(n){c.textContent=n--;setTimeout(tick,1000);}else{c.remove();S.playing=true;log('開打！按空白鍵攻擊鎖定的飛碟。','#ffd166');}};tick();
 }
 function help(){
-  if(!S.playing||S.over)return;S.paused=true;
-  const box=open(`<h2>怎麼玩（暫停中）</h2>${RULES}`);
-  const b=document.createElement('button');b.className='btn go';b.textContent='回戰場';b.onclick=()=>{$('modal').style.display='none';S.paused=false;};box.appendChild(b);
+  if(!S.playing||S.over||S.busy)return;
+  const box=open(`<h2>怎麼玩</h2>${RULES}`);
+  const b=document.createElement('button');b.className='btn go';b.textContent='回戰場';b.onclick=()=>{$('modal').style.display='none';};box.appendChild(b);
 }
 /* ---------- 操作 ---------- */
 addEventListener('keydown',e=>{
-  if($('modal').style.display!=='none'||e.metaKey||e.ctrlKey)return;
-  if(e.key.startsWith('Arrow')){e.preventDefault();keys[e.key]=true;return;}
-  const k=e.key.toLowerCase(),gi='qwer'.indexOf(k);
-  if(e.repeat)return;
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if($('modal').style.display!=='none'){   // 開始、回戰場、再玩一次：按 Enter
+    if((e.key==='Enter'||e.key==='Return'||e.code==='Enter'||e.code==='NumpadEnter')&&!e.repeat){e.preventDefault();const b=$('box').querySelector('.btn:last-of-type');if(b)b.click();}
+    return;
+  }
+  /* 開著注音等輸入法時 e.key 會是 Process，所以用實體按鍵 e.code 判斷 */
+  const c=e.code||'';
+  const k=c==='Space'?' ':/^Key[A-Z]$/.test(c)?c[3].toLowerCase():/^(Digit|Numpad)[0-9]$/.test(c)?c.slice(-1):e.key.toLowerCase();
+  const gi='qwer'.indexOf(k);
+  const slider=quiz.querySelector('input[type=range]');
+  if(slider&&(k==='a'||k==='d')){e.preventDefault();if(!slider.disabled){slider.value=+slider.value+(k==='d'?2:-2);slider.oninput();}return;}
+  if(k==='tab'){e.preventDefault();if(S.playing)nextTarget();return;}
+  if(k==='enter'){e.preventDefault();if(e.repeat)return;const b=quiz.querySelector('[data-enter]:not(:disabled)');if(b)b.click();return;}
+  if(e.repeat){if(k===' ')e.preventDefault();return;}
+  if(k==='h'){help();return;}
   if(k.length===1&&gi>=0)pickGun(gi);
   else if(k==='f')reload();
-  else if(k==='escape')closeQuiz();
-  else if(k===' '){e.preventDefault();
-    const t=S.foes.filter(canHit).sort((a,b)=>Math.hypot(a.x-me.x,a.y-me.y)-Math.hypot(b.x-me.x,b.y-me.y))[0];
-    if(t)attack(t);else log('這把槍現在打不到，換槍或按 F 裝子彈。','#ff8a7a');}
-  else if(/^[1-9]$/.test(k)){const b=quiz.querySelectorAll('.qbody button')[k-1];if(b)b.click();}
+  else if(k==='escape'){if(S.loading)closeQuiz();}
+  else if(k===' '){e.preventDefault();if(S.target)attack(S.target);}
+  else if(/^[1-9]$/.test(k)){
+    const svg=quiz.querySelector('svg'),b=svg&&svg.pick?svg.pick[k-1]:quiz.querySelectorAll('.qbody button')[k-1];
+    if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true}));}
 });
-addEventListener('keyup',e=>{delete keys[e.key];});
-addEventListener('blur',()=>{for(const k in keys)delete keys[k];});
-arena.addEventListener('pointerdown',e=>{const r=arena.getBoundingClientRect();me.tx=e.clientX-r.left;me.ty=e.clientY-r.top;});
 $('reloadBtn').onclick=e=>{e.currentTarget.blur();reload();};
 $('helpBtn').onclick=e=>{e.currentTarget.blur();help();};
 $('muteBtn').onclick=e=>{e.currentTarget.blur();mute=!mute;$('muteBtn').textContent=mute?'🔇 音效關':'🔊 音效開';};
