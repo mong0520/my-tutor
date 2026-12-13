@@ -90,10 +90,10 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[
 const DIRS=['東','東南','南','西南','西'], ALTS=[['高空','60°～90°'],['中空','30°～60°'],['低空','0°～30°']];
 /* cost：每次發射用掉幾發；need：至少要有幾發才能發射；dmg：扣敵人幾點 */
 const GUNS=[
- {n:'🔫 一般槍',lv:1,dmg:1,cost:1,need:1,max:6,plus:3,c:'#ffe08a',w:4,who:'打小飛碟'},
- {n:'⚡ 雷射砲',lv:2,dmg:2,cost:2,need:2,max:6,plus:2,c:'#2ee6a8',w:8,who:'打裝甲飛碟'},
- {n:'☄️ 電漿巨砲',lv:3,dmg:3,cost:3,need:3,max:6,plus:2,c:'#ff6bd6',w:16,who:'打魔王'},
- {n:'🎯 雷射狙擊槍',lv:3,dmg:3,cost:4,need:5,max:6,plus:2,c:'#7fd4ff',w:6,who:'打魔王'}];
+ {n:'🔫 一般槍',lv:1,dmg:1,cost:1,need:1,max:6,plus:1,c:'#ffe08a',w:4,who:'打小飛碟'},
+ {n:'⚡ 雷射砲',lv:2,dmg:2,cost:2,need:2,max:6,plus:1,c:'#2ee6a8',w:8,who:'打裝甲飛碟'},
+ {n:'☄️ 電漿巨砲',lv:3,dmg:3,cost:3,need:3,max:6,plus:1,c:'#ff6bd6',w:16,who:'打魔王'},
+ {n:'🎯 雷射狙擊槍',lv:3,dmg:3,cost:4,need:5,max:6,plus:1,c:'#7fd4ff',w:6,who:'打魔王'}];
 const FOES={1:{n:'小飛碟',c:'#8e7cff',hp:1,w:104},2:{n:'裝甲飛碟',c:'#f08a24',hp:2,w:124},3:{n:'魔王',c:'#c8321f',hp:9,w:160}};
 const WAVES=[[1,1],[1,1,2],[1,2,2],[2,2],[3]];
 /* 裝子彈題庫：[題目, 選項, 正解, 說明] */
@@ -433,7 +433,7 @@ function end(win){
 }
 const RULES=`<div class="why" style="text-align:left">
   1. <b>回合制</b>：飛碟會<b>自動鎖定</b> 🎯，按<b>發射鈕</b>或<b>空白鍵</b>開砲（<b>Tab</b> 換目標）。<br>
-  2. 子彈不夠時按 <b>F</b> 答題裝填，沒有時間限制。<br>
+  2. 子彈不夠時按 <b>F</b> 答題裝填，<b>答對一題裝 1 發</b>，沒有時間限制。<br>
   3. <b>答錯換敵人攻擊</b>，你少 1 條命（共 <b>3 條命</b>）。<br>
   4. 用數字鍵 <b>1、2、3…</b> 回答，<b>Enter</b> 繼續。<b>Q W E R</b> 換槍，<b>H</b> 看說明。<br>
   5. <b>↑↓←→</b> 移動你的飛船。<br>
