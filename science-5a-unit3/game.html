@@ -14,6 +14,7 @@ h1{font-size:1.4rem;margin:4px 0;text-align:center}
 .ammo i.off{background:#26335f}
 #where{margin-top:4px;color:#ffd166;font-weight:700}
 .arena{position:relative;height:calc(100vh - 300px);min-height:340px;scroll-margin-top:96px;touch-action:none;margin-top:8px;border:2px solid #38508f;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 120%,#2b417f,#0a1030 65%)}
+.arena:focus{outline:none}
 .arena .st{position:absolute;width:2px;height:2px;background:#fff;border-radius:2px}
 .ufo{position:absolute;left:0;top:0;width:104px;padding:4px;border:0;background:none;cursor:pointer;color:#ffb3a7;font:inherit;font-size:.85rem;line-height:1.1;touch-action:manipulation}
 .ufo svg{width:100%;display:block;filter:drop-shadow(0 0 8px #8e7cff)}
@@ -77,7 +78,7 @@ input[type=range]{width:80%}
   <div id="where"></div>
   <div id="log"></div>
 </div>
-<div class="arena" id="arena"><div class="cannon" id="cannon">🚀</div></div>
+<div class="arena" id="arena" tabindex="-1"><div class="cannon" id="cannon">🚀</div></div>
 <div id="quiz"></div>
 <div class="guns" id="guns"></div>
 <div class="acts" style="text-align:center;margin-top:4px"><button class="btn go" id="fireBtn">🔥 發射（空白鍵）</button><button class="btn go" id="reloadBtn">🔋 裝子彈（F）</button><button class="btn" id="helpBtn">❓ 怎麼玩</button><button class="btn" id="muteBtn">🔊 音效開</button></div>
@@ -323,8 +324,10 @@ function openQuiz(title,cancel){
   const wrap=document.createElement('div');wrap.className='qbox';wrap.append(...quiz.childNodes,body);quiz.appendChild(wrap);
   return body;
 }
+/* 彈窗關掉後把鍵盤焦點還給戰場（在內嵌頁面裡才不用再點一下） */
+function focusGame(){window.focus();arena.focus({preventScroll:true});}
 function closeQuiz(){
-  S.loading=false;quiz.innerHTML='';
+  S.loading=false;quiz.innerHTML='';focusGame();
 }
 function note(body,ok,why){
   const d=document.createElement('div');d.className='why';d.textContent=(ok?'✅ 答對了！':'❌ 答錯了。')+why;body.appendChild(d);
@@ -476,7 +479,7 @@ addEventListener('keydown',e=>{
   if(k==='h'){help();return;}
   if(k.length===1&&gi>=0)pickGun(gi);
   else if(k==='f')reload();
-  else if(k==='escape'){if(S.loading&&!S.busy)closeQuiz();}
+  else if(k==='escape'){e.preventDefault();if(S.loading&&!S.busy)closeQuiz();}
   else if(k===' '){e.preventDefault();if(S.target)attack(S.target);}
   else if(/^[1-9]$/.test(k)){
     const svg=quiz.querySelector('svg'),b=svg&&svg.pick?svg.pick[k-1]:quiz.querySelectorAll('.qbody button')[k-1];
