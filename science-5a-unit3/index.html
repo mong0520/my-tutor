@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>自然5上 第三單元｜太陽與星空 複習</title>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
 <style>
 :root{
   --bg1:#e6f3ff; --bg2:#fff6e3; --ink:#22314a; --muted:#6a7990;
@@ -79,6 +85,10 @@ tr.hl td{background:#fff1cc;font-weight:600}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .mini{background:#f4faff;border-radius:14px;padding:8px 12px;font-size:.95rem}
 .mini b{color:var(--deep)}
+.stage3d{position:relative;border-radius:18px;overflow:hidden;background:#9fd4ff;min-height:300px}
+.stage3d canvas{display:block;width:100%!important;touch-action:none;cursor:grab}
+.stage3d .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#0b3a5b;font-size:1.1rem}
+.hint3d{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.85);border-radius:10px;padding:2px 10px;font-size:.85rem;color:#22314a;transition:opacity .6s;pointer-events:none}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px}
 @media (max-width:560px){
   body{font-size:17px}
@@ -193,8 +203,15 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
 <section id="s2">
   <div class="card">
     <h2>太陽一天怎麼走？四季一樣嗎？</h2>
-    <p class="hook">面向南方站好，左手是東、右手是西。拉時間，看太陽和影子。</p>
-    <svg id="domeSvg" viewBox="0 0 720 420" aria-label="太陽在天空中的路徑">
+    <p class="hook" id="hook2">在操場面向南方：左手是東、右手是西。拉時間，看太陽、影子和高度角。</p>
+    <div id="sun3d" class="stage3d"><div class="loading">🌍 3D 操場載入中…</div></div>
+    <div class="controls" id="viewBtns">
+      <label>視角</label>
+      <button class="pill on" data-view="side">斜斜看</button>
+      <button class="pill" data-view="top">從上面看</button>
+      <button class="pill" data-view="stand">站在操場</button>
+    </div>
+    <svg id="domeSvg" viewBox="0 0 720 420" aria-label="太陽在天空中的路徑" style="display:none">
       <defs>
         <radialGradient id="domeG" cx=".5" cy=".9" r=".9">
           <stop offset="0" stop-color="#f3fbff"/><stop offset="1" stop-color="#cdeaff"/>
@@ -564,7 +581,16 @@ const TF=['○ 對','✕ 錯'];
     $('dayTxt').textContent=`${s.name}：日出 ${s.riseT}、日落 ${s.setT}，白天約 ${hh} 小時 ${mm} 分`;
     $('seasonTips').innerHTML='<span class="chip blue">中午太陽最高、影子最短</span>'+s.tips.map(x=>'<span class="chip">'+x+'</span>').join('');
     document.querySelectorAll('#recTable tr[data-s]').forEach(r=>r.classList.toggle('hl',r.dataset.s===season));
+    window.sunState={season,t};
+    if(window.sun3dApi)window.sun3dApi.update(window.sunState);
   }
+  // 3D 載不出來時（沒網路、瀏覽器太舊），改回平面圖
+  window.use2D=function(){
+    if(window.sun3dApi)return;
+    $('sun3d').style.display='none';$('viewBtns').style.display='none';$('domeSvg').style.display='';
+    $('hook2').textContent='面向南方站好，左手是東、右手是西。拉時間，看太陽和影子。';
+  };
+  setTimeout(()=>{if(!window.sun3dApi)window.use2D();},12000);
   document.querySelectorAll('[data-season]').forEach(b=>b.addEventListener('click',()=>{
     season=b.dataset.season;
     document.querySelectorAll('[data-season]').forEach(x=>x.classList.toggle('on',x===b));draw();
@@ -788,6 +814,311 @@ const TF=['○ 對','✕ 錯'];
 })();
 
 })();
+</script>
+<script type="module">
+// ===== 3D：太陽一天怎麼走（three.js） =====
+const wrap = document.getElementById('sun3d');
+let THREE, OrbitControls, ok = true;
+try {
+  THREE = await import('three');
+  ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js'));
+  const tc = document.createElement('canvas');
+  if (!(tc.getContext('webgl2') || tc.getContext('webgl'))) throw new Error('no webgl');
+} catch (e) {
+  ok = false;
+}
+if (!ok) {
+  // 無法載入 3D（沒有網路或瀏覽器不支援）：改用平面圖
+  window.use2D();
+} else {
+  init();
+}
+
+function init() {
+  // 若之前因為載入太慢先換成平面圖，這裡換回 3D
+  wrap.style.display = ''; document.getElementById('viewBtns').style.display = '';
+  document.getElementById('domeSvg').style.display = 'none';
+  document.getElementById('hook2').textContent = '在操場面向南方：左手是東、右手是西。拉時間，看太陽、影子和高度角。';
+  const R = 9, LAT = 23.5 * Math.PI / 180;
+  const rad = d => d * Math.PI / 180;
+  // 座標：東 = -x、西 = +x、南 = -z、北 = +z、上 = +y（從北邊往南看，東在左手邊）
+  const toWorld = (v, r) => new THREE.Vector3(-v.e * r, v.z * r, v.n * r);
+  function sunVec(dec, t) {
+    const d = rad(dec), H = rad((t - 12) * 15);
+    return {
+      e: -Math.cos(d) * Math.sin(H),
+      n: Math.cos(LAT) * Math.sin(d) - Math.sin(LAT) * Math.cos(d) * Math.cos(H),
+      z: Math.sin(LAT) * Math.sin(d) + Math.cos(LAT) * Math.cos(d) * Math.cos(H)
+    };
+  }
+  const SEASONS = {
+    eq: { dec: 0, color: 0x2fa37c, name: '春分・秋分' },
+    sum: { dec: 23.44, color: 0xf3722c, name: '夏至' },
+    win: { dec: -23.44, color: 0x277da1, name: '冬至' }
+  };
+
+  // ---- 基本場景 ----
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  wrap.innerHTML = '';
+  wrap.appendChild(renderer.domElement);
+  const hint = document.createElement('div');
+  hint.className = 'hint3d';
+  hint.textContent = '👆 拖曳可以轉動，雙指或滾輪可以放大縮小';
+  wrap.appendChild(hint);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x9fd4ff);
+  const camera = new THREE.PerspectiveCamera(42, 1.6, 0.1, 200);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.enablePan = false;
+  controls.minDistance = 4;
+  controls.maxDistance = 40;
+  controls.maxPolarAngle = Math.PI / 2 - 0.02;
+  controls.addEventListener('start', () => { hint.style.opacity = 0; });
+
+  const hemi = new THREE.HemisphereLight(0xdff2ff, 0x6c8a4a, 0.9);
+  scene.add(hemi);
+  const sunLight = new THREE.DirectionalLight(0xfff1cf, 2.4);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.set(2048, 2048);
+  Object.assign(sunLight.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 0.5, far: 50 });
+  sunLight.shadow.bias = -0.0005;
+  scene.add(sunLight, sunLight.target);
+
+  // ---- 文字標籤 ----
+  function makeLabel(text, color, size = 1, bg) {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 128;
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
+    sp.renderOrder = 10;
+    sp.userData.draw = (t, col) => {
+      const g = c.getContext('2d');
+      g.clearRect(0, 0, 512, 128);
+      g.font = 'bold 76px "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      const w = g.measureText(t).width;
+      if (bg) {
+        g.fillStyle = bg;
+        const x0 = 256 - w / 2 - 22, rr = 40;
+        g.beginPath();
+        if (g.roundRect) g.roundRect(x0, 14, w + 44, 100, rr); else g.rect(x0, 14, w + 44, 100);
+        g.fill();
+      }
+      g.lineWidth = 10; g.strokeStyle = 'rgba(255,255,255,.85)';
+      if (!bg) g.strokeText(t, 256, 66);
+      g.fillStyle = col || color; g.fillText(t, 256, 66);
+      tex.needsUpdate = true;
+    };
+    sp.userData.draw(text);
+    sp.scale.set(size * 4, size, 1);
+    return sp;
+  }
+
+  // ---- 地面、方位線、天空圓頂 ----
+  const groundMat = new THREE.MeshStandardMaterial({ color: 0x9ccc65, roughness: 1 });
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(R, 72), groundMat);
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+  scene.add(ground);
+  const rim = new THREE.Mesh(new THREE.RingGeometry(R - 0.06, R + 0.06, 96), new THREE.MeshBasicMaterial({ color: 0x5f8f3a }));
+  rim.rotation.x = -Math.PI / 2; rim.position.y = 0.01; scene.add(rim);
+  const crossMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 });
+  [[[-R, 0], [R, 0]], [[0, -R], [0, R]]].forEach(([a, b]) => {
+    const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a[0], 0.02, a[1]), new THREE.Vector3(b[0], 0.02, b[1])]);
+    scene.add(new THREE.Line(g, crossMat));
+  });
+  const dome = new THREE.Mesh(
+    new THREE.SphereGeometry(R, 64, 32, 0, Math.PI * 2, 0, Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: 0xe6f5ff, transparent: true, opacity: 0.13, side: THREE.DoubleSide, depthWrite: false })
+  );
+  scene.add(dome);
+  const domeLines = new THREE.LineSegments(
+    new THREE.WireframeGeometry(new THREE.SphereGeometry(R, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2)),
+    new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.18 })
+  );
+  scene.add(domeLines);
+  [['東', -R - 1.1, 0, '#0b3a5b'], ['西', R + 1.1, 0, '#0b3a5b'], ['南', 0, -R - 1.1, '#c0392b'], ['北', 0, R + 1.1, '#0b3a5b']].forEach(([t, x, z, c]) => {
+    const l = makeLabel(t, c, 1.5); l.position.set(x, 0.6, z); scene.add(l);
+  });
+
+  // ---- 竿子與小朋友 ----
+  const wood = new THREE.MeshStandardMaterial({ color: 0x8b5a2b });
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 1.8, 16), wood);
+  pole.position.y = 0.9; pole.castShadow = true; scene.add(pole);
+  const kid = new THREE.Group();
+  const shirt = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.25, 0.7, 16), new THREE.MeshStandardMaterial({ color: 0xff8c42 }));
+  shirt.position.y = 0.75;
+  const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.42, 12), new THREE.MeshStandardMaterial({ color: 0x3d5a80 }));
+  legs.position.y = 0.21;
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 20, 16), new THREE.MeshStandardMaterial({ color: 0xffd6b0 }));
+  head.position.y = 1.3;
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.21, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xffd23f }));
+  cap.position.y = 1.33;
+  [shirt, legs, head, cap].forEach(m => { m.castShadow = true; kid.add(m); });
+  kid.position.set(1.6, 0, 1.4);
+  scene.add(kid);
+
+  // ---- 三條太陽路徑 ----
+  const paths = {};
+  for (const k in SEASONS) {
+    const s = SEASONS[k], pts = [];
+    for (let t = 3; t <= 21; t += 0.05) {
+      const v = sunVec(s.dec, t);
+      if (v.z >= -0.005) pts.push(toWorld(v, R));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const mat = new THREE.MeshBasicMaterial({ color: s.color, transparent: true, opacity: 1 });
+    const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 240, 0.08, 8, false), mat);
+    scene.add(mesh);
+    const lab = makeLabel(s.name, '#' + s.color.toString(16).padStart(6, '0'), 1.1);
+    lab.position.copy(toWorld(sunVec(s.dec, 15.6), R + 0.6)).add(new THREE.Vector3(0.6, 0.4, 0));
+    scene.add(lab);
+    paths[k] = { mesh, mat, lab };
+  }
+
+  // ---- 整點記號（6、9、12、15、18 時） ----
+  const hours = [6, 9, 12, 15, 18].map(h => {
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    const lab = makeLabel(h + '時', '#22314a', 0.7);
+    scene.add(dot, lab);
+    return { h, dot, lab };
+  });
+
+  // ---- 太陽 ----
+  const sun = new THREE.Group();
+  sun.add(new THREE.Mesh(new THREE.SphereGeometry(0.6, 32, 24), new THREE.MeshBasicMaterial({ color: 0xffcf3f })));
+  const gc = document.createElement('canvas'); gc.width = gc.height = 128;
+  const gg = gc.getContext('2d'), grd = gg.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grd.addColorStop(0, 'rgba(255,230,120,1)'); grd.addColorStop(0.35, 'rgba(255,200,60,.55)'); grd.addColorStop(1, 'rgba(255,180,0,0)');
+  gg.fillStyle = grd; gg.fillRect(0, 0, 128, 128);
+  const glowTex = new THREE.CanvasTexture(gc);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  glow.scale.set(4, 4, 1); sun.add(glow);
+  scene.add(sun);
+
+  // ---- 高度角：視線、地面投影線、角度弧 ----
+  const sightGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+  const sight = new THREE.Line(sightGeo, new THREE.LineDashedMaterial({ color: 0xfb8500, dashSize: 0.35, gapSize: 0.22 }));
+  const footGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+  const foot = new THREE.Line(footGeo, new THREE.LineDashedMaterial({ color: 0xffffff, dashSize: 0.3, gapSize: 0.2 }));
+  const arcGeo = new THREE.BufferGeometry().setFromPoints(new Array(25).fill(0).map(() => new THREE.Vector3()));
+  const arc = new THREE.Line(arcGeo, new THREE.LineBasicMaterial({ color: 0x2a9d8f }));
+  const angLab = makeLabel('', '#ffffff', 0.85, 'rgba(42,157,143,.92)');
+  scene.add(sight, foot, arc, angLab);
+
+  // ---- 天空顏色 ----
+  const NIGHT = new THREE.Color(0x0b1430), DUSK = new THREE.Color(0xf4a86b), DAY = new THREE.Color(0x8fd0ff), NOON = new THREE.Color(0x5ab8f5);
+  function skyColor(alt) {
+    const c = new THREE.Color();
+    if (alt <= -4) return c.copy(NIGHT);
+    if (alt <= 2) return c.copy(NIGHT).lerp(DUSK, (alt + 4) / 6);
+    if (alt <= 18) return c.copy(DUSK).lerp(DAY, (alt - 2) / 16);
+    return c.copy(DAY).lerp(NOON, Math.min(1, (alt - 18) / 60));
+  }
+
+  // ---- 視角 ----
+  const VIEWS = {
+    side: { pos: new THREE.Vector3(0, 8, 21), target: new THREE.Vector3(0, 3.2, 0) },
+    top: { pos: new THREE.Vector3(0, 27, 0.01), target: new THREE.Vector3(0, 0, 0) },
+    stand: { pos: new THREE.Vector3(0.8, 1.6, 4.2), target: new THREE.Vector3(0, 4.2, -5.5) }
+  };
+  let fly = null;
+  function setView(name, instant) {
+    const v = VIEWS[name];
+    if (instant) { camera.position.copy(v.pos); controls.target.copy(v.target); controls.update(); return; }
+    fly = { p0: camera.position.clone(), t0: controls.target.clone(), v, start: performance.now() };
+  }
+  setView('side', true);
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('on', x === b));
+    setView(b.dataset.view);
+  }));
+
+  // ---- 依照目前季節與時間更新 ----
+  let curSeason = null;
+  function update(st) {
+    const s = SEASONS[st.season];
+    if (curSeason !== st.season) {
+      curSeason = st.season;
+      for (const k in paths) {
+        const on = k === st.season;
+        paths[k].mat.opacity = on ? 1 : 0.22;
+        paths[k].mesh.scale.setScalar(1);
+        paths[k].lab.material.opacity = on ? 1 : 0.35;
+      }
+      hours.forEach(o => {
+        const v = sunVec(s.dec, o.h);
+        const vis = v.z > -0.005;
+        o.dot.visible = o.lab.visible = vis;
+        if (vis) {
+          o.dot.position.copy(toWorld(v, R));
+          o.lab.position.copy(toWorld(v, R + 0.9)).add(new THREE.Vector3(0, 0.45, 0));
+        }
+      });
+    }
+    const v = sunVec(s.dec, st.t);
+    const alt = Math.asin(Math.max(-1, Math.min(1, v.z))) * 180 / Math.PI;
+    const up = v.z > 0;
+    const p = toWorld(v, R);
+    sun.position.copy(p);
+    sun.visible = up;
+    sunLight.position.copy(toWorld(v, 25));
+    sunLight.intensity = up ? 2.4 * Math.min(1, 0.25 + alt / 20) : 0;
+    hemi.intensity = up ? 0.55 + 0.45 * Math.min(1, alt / 30) : 0.25;
+    scene.background = skyColor(alt);
+    groundMat.color.set(up ? 0x9ccc65 : 0x3f5a35);
+    dome.material.opacity = up ? 0.13 : 0.06;
+
+    sight.visible = foot.visible = arc.visible = angLab.visible = up;
+    if (up) {
+      const h = Math.hypot(v.e, v.n);
+      const dirH = h > 1e-4 ? new THREE.Vector3(-v.e / h, 0, v.n / h) : new THREE.Vector3(0, 0, -1);
+      sightGeo.setFromPoints([new THREE.Vector3(0, 0.02, 0), p]); sight.computeLineDistances();
+      footGeo.setFromPoints([new THREE.Vector3(0, 0.03, 0), dirH.clone().multiplyScalar(R)]); foot.computeLineDistances();
+      const altR = rad(alt), pts = [];
+      for (let i = 0; i <= 24; i++) {
+        const a = altR * i / 24;
+        pts.push(dirH.clone().multiplyScalar(2.4 * Math.cos(a)).add(new THREE.Vector3(0, 2.4 * Math.sin(a) + 0.03, 0)));
+      }
+      arcGeo.setFromPoints(pts);
+      const mid = altR / 2;
+      angLab.position.copy(dirH.clone().multiplyScalar(3.6 * Math.cos(mid))).add(new THREE.Vector3(0, 3.6 * Math.sin(mid) + 0.2, 0));
+      angLab.userData.draw('高度角 ' + Math.round(alt) + '°');
+    }
+  }
+
+  // ---- 尺寸與繪製迴圈 ----
+  function resize() {
+    const w = wrap.clientWidth || 700;
+    const h = Math.max(300, Math.min(520, Math.round(w * 0.62)));
+    renderer.setSize(w, h);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  resize();
+  new ResizeObserver(resize).observe(wrap);
+  const sec = document.getElementById('s2');
+  function loop(now) {
+    requestAnimationFrame(loop);
+    if (!sec.classList.contains('on')) return;
+    if (wrap.clientWidth && Math.abs(renderer.domElement.width / renderer.getPixelRatio() - wrap.clientWidth) > 2) resize();
+    if (fly) {
+      const k = Math.min(1, (now - fly.start) / 700), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      camera.position.lerpVectors(fly.p0, fly.v.pos, e);
+      controls.target.lerpVectors(fly.t0, fly.v.target, e);
+      if (k >= 1) fly = null;
+    }
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(loop);
+
+  window.sun3dApi = { update };
+  if (window.sunState) update(window.sunState);
+}
 </script>
 </body>
 </html>
